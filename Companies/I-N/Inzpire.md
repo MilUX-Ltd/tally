@@ -5,7 +5,7 @@ website: https://www.inzpire.com
 hq: Lincoln, United Kingdom
 uk-region: East Midlands
 country-code: GB
-sources-verified: 2026-06-29
+sources-verified: 2026-11-30
 lat: 53.23484
 lon: -0.53844
 location-source: town
@@ -34,7 +34,7 @@ tags:
 
 ## What they do
 
-Inzpire supplies the UK Ministry of Defence with operational training and mission systems, developed and delivered by personnel with front-line military flying and ground experience. Around three-quarters of its revenue comes from airborne training and evaluation services, primarily for the Royal Air Force, with the balance from the sale of aviation mission system products ranging from standalone tablets to full mission support systems integrated with aircraft avionics. Inzpire is a joint-services organisation founded in 2005, with QinetiQ as majority shareholder following a strategic investment completed in 2026.
+Inzpire supplies the UK Ministry of Defence with operational training and mission systems, developed and delivered by personnel with front-line military flying and ground experience. Around three-quarters of its revenue comes from airborne training and evaluation services, primarily for the Royal Air Force, with the balance from the sale of aviation mission system products ranging from standalone tablets to full mission support systems integrated with aircraft avionics. Inzpire is a joint-services organisation founded in 2005 and is a wholly owned subsidiary of the QinetiQ Group.
 
 ## Products and solutions
 
@@ -59,4 +59,4 @@ Inzpire supplies the UK Ministry of Defence with operational training and missio
 
 ## Sources
 
-Public information verified 2026-07-04. Company website (inzpire.com), QinetiQ press releases, ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-11-30. Company website (inzpire.com), QinetiQ press releases, ADS Group members directory (snapshot, 2026-05-15).
