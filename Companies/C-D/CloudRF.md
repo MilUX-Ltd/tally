@@ -9,7 +9,7 @@ uk-region: South West
 country-code: GB
 founded: 2012
 size: micro
-sources-verified: 2026-07-04
+sources-verified: 2026-11-30
 lat: 51.86455
 lon: -2.24693
 location-source: town
@@ -23,6 +23,7 @@ tags:
   - size-micro
   - type-sme
   - owned-uk
+  - accr-ce-plus
   - mbr-ads
 ---
 
@@ -41,6 +42,7 @@ CloudRF offers a software-as-a-service platform and propagation API for modellin
 
 ## Frameworks, accreditations and memberships
 
+- **Accreditations:** Cyber Essentials Plus
 - **Memberships:** ADS Group
 
 ## Links
@@ -50,4 +52,4 @@ CloudRF offers a software-as-a-service platform and propagation API for modellin
 
 ## Sources
 
-Public information verified 2026-06-29. Sources used: company website (cloudrf.com), ADS members directory (adsgroup.org.uk). Companies House number added 2026-11-24: the website says CloudRF is a trading name of Farrant Consulting Ltd (07838632).
+Public information verified 2026-06-29. Sources used: company website (cloudrf.com), ADS members directory (adsgroup.org.uk). Companies House number added 2026-11-24: the website says CloudRF is a trading name of Farrant Consulting Ltd (07838632). Cyber Essentials Plus added 2026-11-30 at the company's request: shown on cloudrf.com, linked to the company's entry on the Blockmark certification register.
