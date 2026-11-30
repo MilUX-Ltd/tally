@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Satcom Direct International - UK
-website: https://www.satcomdirect.com
+website: https://specialmissions.gogoair.com/
 hq: Farnborough, Hampshire
 uk-region: South East
 country-code: GB
-sources-verified: 2026-06-29
+sources-verified: 2026-11-30
 location-source: region
 location-note: UK location not published
 tags:
@@ -23,7 +23,7 @@ tags:
 
 ## What they do
 
-Satcom Direct provides global satellite connectivity solutions for military and government aircraft, business and general aviation, and land mobile services. The UK operation is based at Farnborough Airport, Hampshire. SD is a premier Inmarsat distribution partner, Iridium service partner and ViaSat Ku preferred reseller. Divisional capabilities include SD Avionics and SD software for communications management across aviation and defence platforms.
+Satcom Direct provides global satellite connectivity solutions for military and government aircraft, business and general aviation, and land mobile services. The UK operation is based at Farnborough Airport, Hampshire. SD is a premier Inmarsat distribution partner, Iridium service partner and ViaSat Ku preferred reseller. Divisional capabilities include SD Avionics and SD software for communications management across aviation and defence platforms. The satcomdirect.com website now redirects to Gogo Special Missions, which provides satellite connectivity across LEO, MEO and GEO networks for military and government aircraft.
 
 ## Products and solutions
 
@@ -37,8 +37,8 @@ Satcom Direct provides global satellite connectivity solutions for military and 
 
 ## Links
 
-- Website: https://www.satcomdirect.com
+- Website: https://specialmissions.gogoair.com/
 
 ## Sources
 
-Public information verified 2026-06-29.
+Public information verified 2026-11-30.

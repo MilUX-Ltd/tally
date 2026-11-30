@@ -8,7 +8,7 @@ uk-region: Overseas
 founded: 2015
 size: large
 headcount: 250+
-sources-verified: 2026-06-29
+sources-verified: 2026-11-30
 country: United States
 country-code: US
 tags:
@@ -26,11 +26,11 @@ tags:
 
 # Sayari
 
-> US supply-chain and commercial-risk intelligence provider serving government, defence and national security customers.
+> US risk intelligence provider offering sovereign AI for economic security and commercial risk, built on supply-chain and ownership data, for government, defence and national security customers.
 
 ## What they do
 
-Sayari is a counterparty and supply chain risk intelligence provider used by government agencies, multinational corporations and financial institutions. Its network analysis platform surfaces hidden risk through integrated corporate ownership, supply chain, trade transaction and risk intelligence data drawn from primary sources across more than 250 jurisdictions. It serves government, defence, border security, law enforcement and national security customers with use cases including counter-proliferation, sanctions and export-control enforcement, forced-labour detection and supply-chain security.
+Sayari now leads with Sovereign AI for risk intelligence, which it describes as the judgment infrastructure for trustworthy AI in economic security and commercial risk. It is a counterparty and supply chain risk intelligence provider used by government agencies, multinational corporations and financial institutions. Its network analysis platform surfaces hidden risk through integrated corporate ownership, supply chain, trade transaction and risk intelligence data drawn from primary sources across more than 250 jurisdictions. It serves government, defence, border security, law enforcement and national security customers with use cases including counter-proliferation, sanctions and export-control enforcement, forced-labour detection and supply-chain security.
 
 ## Products and solutions
 
@@ -55,4 +55,4 @@ Sayari is a counterparty and supply chain risk intelligence provider used by gov
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (sayari.com), LinkedIn company page, TPG newsroom, BusinessWire, PR Newswire, Security & Policing 2026 exhibitor listing, PitchBook. Majority-owned by TPG since 2024. Specific security certifications (SOC 2, ISO 27001, FedRAMP) not publicly confirmed.
+Public information verified 2026-11-30. Company website (sayari.com), LinkedIn company page, TPG newsroom, BusinessWire, PR Newswire, Security & Policing 2026 exhibitor listing, PitchBook. Majority-owned by TPG since 2024. Specific security certifications (SOC 2, ISO 27001, FedRAMP) not publicly confirmed.
