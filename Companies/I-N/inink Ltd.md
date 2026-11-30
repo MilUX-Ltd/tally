@@ -4,17 +4,16 @@ name: inink Ltd
 website: https://inink.io/#what-we-do
 linkedin: https://www.linkedin.com/company/inink
 companies-house: 14616659
-hq: Broadstairs, UK
-uk-region: South East
+hq: Hereford, UK
+uk-region: West Midlands
 country-code: GB
 founded: 2023
 size: micro
 headcount: 2
-sources-verified: 2026-07-08
-postcode: CT10 2HX
-lat: 51.35602
-lon: 1.41846
-location-source: companies-house
+sources-verified: 2026-11-30
+lat: 52.05598
+lon: -2.71755
+location-source: town
 tags:
   - defence
   - consultancy
@@ -24,6 +23,7 @@ tags:
   - owned-uk
   - owned-founder
   - accr-joscar
+  - accr-ce
   - mbr-ads
 ---
 
@@ -50,7 +50,7 @@ Typically inink works alongside founders who need a positioning foundation befor
 
 ## Frameworks, accreditations and memberships
 
-- **Accreditations:** JOSCAR
+- **Accreditations:** JOSCAR, Cyber Essentials
 - **Memberships:** ADS Group
 
 ## Links
@@ -61,4 +61,4 @@ Typically inink works alongside founders who need a positioning foundation befor
 
 ## Sources
 
-Public information verified 2026-07-05; entry copy refreshed at the company's request 2026-07-08. Company website (inink.io), Companies House (no. 14616659, incorporated 25 January 2023), ADS members directory (adsgroup.org.uk/members/inink-ltd-1/).
+Public information verified 2026-07-05; entry copy refreshed at the company's request 2026-07-08. Cyber Essentials (shown on inink.io) added and location set to Hereford at the company's request, 30 November 2026. Company website (inink.io), Companies House (no. 14616659, incorporated 25 January 2023), ADS members directory (adsgroup.org.uk/members/inink-ltd-1/).
