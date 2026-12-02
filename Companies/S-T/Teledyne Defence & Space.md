@@ -7,7 +7,7 @@ hq: Shipley, UK
 uk-region: Yorkshire and The Humber
 country-code: GB
 size: medium
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 lat: 53.8339
 lon: -1.77862
 location-source: town
@@ -35,7 +35,7 @@ tags:
 
 ## What they do
 
-Teledyne Defence & Space (TDS) designs, develops and manufactures complex integrated RF and microwave solutions from its site in Shipley, West Yorkshire. It is a business unit of Teledyne Microwave Solutions and part of the US-listed Teledyne group. TDS supports defence, space, security, electronic warfare, radar and communications customers, and describes itself as a supplier of ITAR-free and ITAR-compliant microwave products with over 40 years of heritage, tracing its origins to Filtronic Components Ltd.
+Teledyne Defence & Space (TDS) designs, develops and manufactures complex integrated RF and microwave solutions from its site in Shipley, West Yorkshire. It is a business unit of Teledyne Microwave Solutions and part of the US-listed Teledyne group. Its website now presents the business as Teledyne Microwave UK. TDS supports defence, space, security, electronic warfare, radar and communications customers, and describes itself as a supplier of ITAR-free and ITAR-compliant microwave products with over 40 years of heritage, tracing its origins to Filtronic Components Ltd.
 
 ## Products and solutions
 
@@ -56,4 +56,4 @@ Teledyne Defence & Space (TDS) designs, develops and manufactures complex integr
 
 ## Sources
 
-Public information verified 2026-06-29. Company website, ADS members directory.
+Public information verified 2026-12-02. Company website, ADS members directory.

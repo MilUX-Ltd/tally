@@ -7,13 +7,14 @@ hq: Los Angeles, United States
 uk-region: Overseas
 founded: 2004
 size: medium
-sources-verified: 2026-06-29
+sources-verified: 2026-12-01
 country: United States
 country-code: US
 tags:
   - defence
   - comms
   - rf
+  - ew
   - autonomy
   - isr
   - size-medium
@@ -23,11 +24,11 @@ tags:
 
 # Silvus Technologies
 
-> Developer of high-speed mobile ad-hoc network (MANET) tactical radios and mesh networking technology.
+> Developer of high-speed mobile ad-hoc network (MANET) tactical radios and mesh networking technology, with RF sensing, signals intelligence (SIGINT) and electronic warfare (EW) capabilities.
 
 ## What they do
 
-Silvus Technologies develops software-defined MANET radio systems for secure data, video and voice communications without fixed infrastructure. Its proprietary MN-MIMO waveform creates a self-forming, adaptive mesh network able to link hundreds of nodes. Customers span military, law enforcement, public safety, autonomous systems manufacturers and commercial users worldwide. Silvus is a Motorola Solutions company following the 2025 acquisition.
+Silvus Technologies develops software-defined MANET radio systems for secure data, video and voice communications without fixed infrastructure. Its proprietary MN-MIMO waveform creates a self-forming, adaptive mesh network able to link hundreds of nodes. Customers span military, law enforcement, public safety, autonomous systems manufacturers and commercial users worldwide. Silvus is a Motorola Solutions company following the 2025 acquisition. It now also offers RF sensing, signals intelligence (SIGINT) and electronic warfare (EW) capabilities, with a spectrum intelligence portfolio built on the RFeye ecosystem and the FASST 6000 spectrum sensor.
 
 ## Products and solutions
 
@@ -35,6 +36,7 @@ Silvus Technologies develops software-defined MANET radio systems for secure dat
 - **StreamCaster MINI 5200 (SM5200)** - compact 182-gram 2x2 MIMO MANET radio with up to two watts output power and up to 100 Mbps data throughput.
 - **StreamCaster NEXUS** - chest-mounted next-generation tactical networking system for dismounted military operators, built around the SM5200 radio.
 - **MN-MIMO waveform** - proprietary waveform underpinning the self-forming mesh network across the product range.
+- **FASST 6000 spectrum sensor and RFeye ecosystem** - spectrum intelligence portfolio supporting signals intelligence (SIGINT).
 
 ## Recent news
 
@@ -49,4 +51,4 @@ Silvus Technologies develops software-defined MANET radio systems for secure dat
 
 ## Sources
 
-Public information verified 2026-06-29. Company website, Motorola Solutions newsroom press releases, Military Embedded Systems.
+Public information verified 2026-12-01. Company website, Motorola Solutions newsroom press releases, Military Embedded Systems.

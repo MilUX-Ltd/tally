@@ -7,7 +7,7 @@ hq: Kyiv, Ukraine
 uk-region: Overseas
 founded: 2022
 size: medium
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 country: Ukraine
 country-code: UA
 tags:
@@ -49,11 +49,11 @@ Terminal Autonomy builds combat-tested autonomous one-way attack drones and loit
 
 ## Links
 
-- Website: https://terminalautonomy.com/
+- Website: https://terminalautonomy.com/ (on 2026-12-01 this address showed an expired-domain notice, not the company's site)
 - LinkedIn: https://www.linkedin.com/company/terminalautonomy
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (terminalautonomy.com), LinkedIn company page, Ukrainian company records, Wikipedia, and reputable defence press (Army Recognition).
+Public information verified 2026-12-02. Company website (terminalautonomy.com), LinkedIn company page, Ukrainian company records, Wikipedia, and reputable defence press (Army Recognition).
 
 Important correction to the source brief: Terminal Autonomy was formerly named One Way Aerospace, not Flyby. It is a Ukraine-headquartered company with British and Australian co-founders, not a UK-HQ business. Flyby Technology Limited (Companies House 12797144, maker of the Jackal UAV, expanding to a Swindon manufacturing hub) is a separate, still-active UK company that shares founder links with the One Way Aerospace / Terminal Autonomy ecosystem but has not rebranded to Terminal Autonomy. If the intended directory entry was the UK loitering-munition and UAS company, that is Flyby Technology; this entry covers Terminal Autonomy as the public record describes it. No single authoritative public headcount figure was found; size band is an estimate from reported production scale.

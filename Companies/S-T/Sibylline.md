@@ -1,7 +1,7 @@
 ---
 type: organisation
 name: Sibylline
-website: https://sibylline.co.uk
+website: https://sibylline.com
 linkedin: https://www.linkedin.com/company/sibylline-ltd/
 hq: London
 uk-region: London
@@ -9,7 +9,7 @@ country-code: GB
 founded: 2010
 size: large
 headcount: 275
-sources-verified: 2026-06-29
+sources-verified: 2026-12-01
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -37,9 +37,9 @@ Sibylline is a strategic intelligence and advisory firm founded in 2010, with of
 
 ## Links
 
-- Website: https://sibylline.co.uk
+- Website: https://sibylline.com
 - LinkedIn: https://www.linkedin.com/company/sibylline-ltd/
 
 ## Sources
 
-Public information verified 2026-06-29.
+Public information verified 2026-12-01.
