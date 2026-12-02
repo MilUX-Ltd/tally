@@ -1,7 +1,7 @@
 ---
 type: organisation
 name: Teledyne Defence & Space
-website: https://www.teledynedefence.co.uk
+website: https://www.teledyne-ade.com/companies/microwave/microwave-uk
 linkedin: https://www.linkedin.com/company/teledynedefence&space
 hq: Shipley, UK
 uk-region: Yorkshire and The Humber
@@ -51,7 +51,7 @@ Teledyne Defence & Space (TDS) designs, develops and manufactures complex integr
 
 ## Links
 
-- Website: https://www.teledynedefence.co.uk
+- Website: https://www.teledyne-ade.com/companies/microwave/microwave-uk
 - LinkedIn: https://www.linkedin.com/company/teledyne-defence-and-space
 
 ## Sources

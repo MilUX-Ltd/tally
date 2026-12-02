@@ -9,7 +9,7 @@ uk-region: South West
 country-code: GB
 founded: 2017
 size: micro
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 postcode: BS3 5ND
 lat: 51.43541
 lon: -2.60256
@@ -34,7 +34,7 @@ tags:
 
 ## What they do
 
-Urban Hawk Data Intelligence is a UK spatial-computing company that turns space, aerial and ground scan data into simulation-ready digital twins. Its proprietary Polaron engine hybridises diverse data sets to simulate and analyse scenarios, risk, mitigation and causation, running in real time at the edge or via the cloud. The company positions itself as an industrial research and development firm in simulation, AI and optimisation, shaping prototypes and validating them through field trials, with applications including defence.
+Urban Hawk Data Intelligence is a UK spatial-computing company that turns space, aerial and ground scan data into simulation-ready digital twins. Its proprietary Polaron engine hybridises diverse data sets to simulate and analyse scenarios, risk, mitigation and causation, running in real time at the edge or via the cloud. The company positions itself as an industrial research and development firm in simulation, AI and optimisation, shaping prototypes and validating them through field trials, with applications including defence. Its website now gives the company's name as Urban Hawk Limited (registered number 10615898).
 
 ## Products and solutions
 
@@ -55,4 +55,4 @@ Urban Hawk Data Intelligence is a UK spatial-computing company that turns space,
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (urbanhawk.space), Companies House (no. 10615898, incorporated 13 February 2017), Defence Engage exhibitor listing, company LinkedIn page. Defence relevance confirmed: the company is listed as a Defence Engage exhibitor and publicly describes military and defence applications of its Polaron simulation engine. Note: this entry covers the simulation and digital-twin firm Urban Hawk Data Intelligence, not a counter-UAS or uncrewed-systems manufacturer.
+Public information verified 2026-12-02. Company website (urbanhawk.space), Companies House (no. 10615898, incorporated 13 February 2017), Defence Engage exhibitor listing, company LinkedIn page. Defence relevance confirmed: the company is listed as a Defence Engage exhibitor and publicly describes military and defence applications of its Polaron simulation engine. Note: this entry covers the simulation and digital-twin firm Urban Hawk Data Intelligence, not a counter-UAS or uncrewed-systems manufacturer.

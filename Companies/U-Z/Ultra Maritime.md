@@ -8,7 +8,7 @@ uk-region: London
 country-code: GB
 size: large
 headcount: ~2000 (global)
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 lat: 51.52748
 lon: -0.35234
 location-source: town
@@ -21,16 +21,15 @@ tags:
   - manufacturing
   - size-large
   - type-manufacturer
-  - backed-pe
 ---
 
 # Ultra Maritime
 
-> Undersea warfare specialist supplying sonar, sonobuoys, countermeasures and anti-submarine warfare systems to allied navies. Part of the Cobham Ultra group.
+> Undersea warfare specialist supplying sonar, sonobuoys, countermeasures and anti-submarine warfare systems to allied navies. Part of Lockheed Martin.
 
 ## What they do
 
-Ultra Maritime is a defence technology business supplying advanced sonar and maritime systems for anti-submarine warfare from the air, surface and undersea. Its products include sonobuoys, countermeasures, towed arrays and transducers used by navies across NATO and allied nations. The business is part of the Cobham Ultra group, owned by private equity firm Advent International following the 2022 acquisition of Ultra Electronics; tagged backed-pe on that basis. It operates an integrated design and manufacturing centre in Greenford, west London, alongside operations across the Five Eyes nations.
+Ultra Maritime is a defence technology business supplying advanced sonar and maritime systems for anti-submarine warfare from the air, surface and undersea. Its products include sonobuoys, countermeasures, towed arrays and transducers used by navies across NATO and allied nations. The business is now part of Lockheed Martin. It operates an integrated design and manufacturing centre in Greenford, west London, alongside operations across the Five Eyes nations.
 
 ## Products and solutions
 
@@ -40,7 +39,7 @@ Ultra Maritime is a defence technology business supplying advanced sonar and mar
 
 ## Frameworks, accreditations and memberships
 
-- **Ownership:** part of Cobham Ultra, owned by Advent International (Ultra Electronics acquired 2022).
+- **Ownership:** part of Lockheed Martin.
 
 ## Recent news
 
@@ -54,4 +53,4 @@ Ultra Maritime is a defence technology business supplying advanced sonar and mar
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (umaritime.com), Ultra Maritime LinkedIn company page, Cobham Ultra site, PR Newswire, Naval News, Naval Technology, Wikipedia (Ultra Electronics ownership history).
+Public information verified 2026-12-02. Company website (umaritime.com), Ultra Maritime LinkedIn company page, Cobham Ultra site, PR Newswire, Naval News, Naval Technology, Wikipedia (Ultra Electronics ownership history).

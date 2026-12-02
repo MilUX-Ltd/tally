@@ -1,7 +1,7 @@
 ---
 type: organisation
 name: Squarcle
-website: https://squarcle.co.uk/
+website: https://squarcle.ai/
 linkedin: https://www.linkedin.com/company/squarcleconsulting/
 founded: 2020
 size: medium
@@ -29,7 +29,7 @@ Squarcle supports MOD and prime contractor clients across logistics, sustainment
 - **Frameworks:** G-Cloud
 - **Memberships:** ADS Group
 ## Links
-- Website: https://squarcle.co.uk/
+- Website: https://squarcle.ai/
 - LinkedIn: https://www.linkedin.com/company/squarcleconsulting/
 ## Sources
 Public information verified 2026-12-02.
