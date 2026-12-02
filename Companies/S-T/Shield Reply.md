@@ -1,8 +1,8 @@
 ---
 type: organisation
 name: Shield Reply
-website: https://shield.reply.com
-sources-verified: 2026-06-29
+website: https://www.reply.com/shield-reply/en
+sources-verified: 2026-12-01
 companies-house: "11444268"
 postcode: SW1W 0EB
 lat: 51.49641
@@ -28,8 +28,8 @@ Shield Reply is the defence and security arm of the Reply group. It delivers dig
 
 ## Links
 
-- Website: https://shield.reply.com
+- Website: https://www.reply.com/shield-reply/en
 
 ## Sources
 
-Public information verified 2026-06-29.
+Public information verified 2026-12-01.

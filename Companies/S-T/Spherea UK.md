@@ -1,7 +1,7 @@
 ---
 type: organisation
 name: Spherea Test & Services Ltd
-website: https://www.spherea.co.uk
+website: https://www.spherea.com/company/spherea-uk/
 linkedin: https://uk.linkedin.com/company/spherea-uk
 companies-house: 04279438
 hq: Christchurch, UK
@@ -9,7 +9,7 @@ uk-region: South West
 country-code: GB
 founded: 2001
 size: small
-sources-verified: 2026-06-29
+sources-verified: 2026-12-01
 postcode: BH23 6NW
 lat: 50.78508
 lon: -1.84972
@@ -54,9 +54,9 @@ Spherea Test & Services Ltd designs, manufactures, supplies, services, repairs a
 
 ## Links
 
-- Website: https://www.spherea.co.uk
+- Website: https://www.spherea.com/company/spherea-uk/
 - LinkedIn: https://uk.linkedin.com/company/spherea-uk
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (spherea.co.uk, spherea.com), Companies House (no. 04279438), LinkedIn company page, UN Global Compact participant listing, Aviation Week Marketplace. UK headcount not separately published; size band estimated from the single UK site within the group. ADS, techUK and Make UK Defence membership not publicly verified.
+Public information verified 2026-12-01. Company website (spherea.co.uk, spherea.com), Companies House (no. 04279438), LinkedIn company page, UN Global Compact participant listing, Aviation Week Marketplace. UK headcount not separately published; size band estimated from the single UK site within the group. ADS, techUK and Make UK Defence membership not publicly verified.
