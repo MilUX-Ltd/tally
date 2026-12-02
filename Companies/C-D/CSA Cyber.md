@@ -11,10 +11,10 @@ founded: 2013
 size: small
 headcount: 90
 sources-verified: 2026-07-04
-postcode: SE1 9PG
-lat: 51.50758
-lon: -0.10772
-location-source: companies-house
+lat: 51.86455
+lon: -2.24693
+location-source: town
+location-note: placed at Gloucester, named on the entry; the registered office (SE1 9PG) is in London
 tags:
   - defence
   - cyber

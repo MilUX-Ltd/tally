@@ -8,10 +8,10 @@ country-code: GB
 founded: 1987
 size: micro
 sources-verified: 2026-07-04
-postcode: EC3M 7AT
-lat: 51.5122
-lon: -0.08257
-location-source: companies-house
+lat: 51.75231
+lon: -0.33909
+location-source: town
+location-note: placed at St. Albans, named on the entry; the registered office (EC3M 7AT) is in London
 tags:
   - defence
   - mbr-ads

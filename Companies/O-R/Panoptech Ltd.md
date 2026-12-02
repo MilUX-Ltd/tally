@@ -8,10 +8,10 @@ country-code: GB
 founded: 2000
 companies-house: 04356907
 sources-verified: 2026-07-03
-postcode: DE56 2BW
-lat: 53.05437
-lon: -1.44862
-location-source: companies-house
+lat: 52.41275
+lon: -1.77755
+location-source: town
+location-note: placed at Solihull, named on the entry; the registered office (DE56 2BW) is in East Midlands
 tags:
   - defence
   - mbr-ads

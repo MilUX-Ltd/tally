@@ -11,10 +11,10 @@ founded: 2003
 size: small
 headcount: ~25
 sources-verified: 2026-07-04
-postcode: EC3V 9DU
-lat: 51.51282
-lon: -0.08619
-location-source: companies-house
+lat: 51.28191
+lon: -0.07879
+location-source: town
+location-note: placed at Caterham, named on the entry; the registered office (EC3V 9DU) is in London
 tags:
   - defence
   - rf

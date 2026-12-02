@@ -11,10 +11,10 @@ founded: 1966
 size: small
 headcount: 70
 sources-verified: 2026-07-04
-postcode: EC1M 6EE
-lat: 51.52064
-lon: -0.09853
-location-source: companies-house
+lat: 51.0621
+lon: -0.3281
+location-source: town
+location-note: placed at Horsham, named on the entry; the registered office (EC1M 6EE) is in London
 tags:
   - defence
   - hardware

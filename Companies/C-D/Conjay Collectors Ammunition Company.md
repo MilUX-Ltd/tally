@@ -10,10 +10,10 @@ country-code: GB
 founded: 1954
 size: micro
 sources-verified: 2026-07-04
-postcode: N12 9RU
-lat: 51.62201
-lon: -0.1753
-location-source: companies-house
+lat: 51.81312
+lon: -2.71141
+location-source: town
+location-note: placed at Monmouth, named on the entry; the registered office (N12 9RU) is in London
 tags:
   - defence
   - munitions

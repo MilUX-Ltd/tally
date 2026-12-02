@@ -10,10 +10,10 @@ country-code: GB
 founded: 1970
 size: medium
 sources-verified: 2026-07-05
-postcode: GL20 8NA
-lat: 51.99836
-lon: -2.11619
-location-source: companies-house
+lat: 51.87954
+lon: -0.41745
+location-source: town
+location-note: placed at Luton, named on the entry; the registered office (GL20 8NA) is in South West
 tags:
   - defence
   - comms

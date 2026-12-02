@@ -8,10 +8,10 @@ uk-region: London
 country-code: GB
 size: small
 sources-verified: 2026-07-03
-postcode: LL30 2UU
-lat: 53.32362
-lon: -3.83074
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (LL30 2UU) is in Wales
 tags:
   - defence
   - type-consultancy

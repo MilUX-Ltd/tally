@@ -10,10 +10,10 @@ country-code: GB
 founded: 2020
 size: micro
 sources-verified: 2026-07-04
-postcode: N1 7GU
-lat: 51.53074
-lon: -0.09371
-location-source: companies-house
+lat: 51.87063
+lon: 0.16059
+location-source: town
+location-note: placed at Bishop's Stortford, named on the entry; the registered office (N1 7GU) is in London
 tags:
   - defence
   - sensors

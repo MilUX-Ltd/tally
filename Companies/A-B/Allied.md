@@ -8,10 +8,10 @@ hq: London
 uk-region: London
 country-code: GB
 sources-verified: 2026-07-03
-postcode: WA14 1PF
-lat: 53.38718
-lon: -2.35296
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (WA14 1PF) is in North West
 tags:
   - defence
   - logistics

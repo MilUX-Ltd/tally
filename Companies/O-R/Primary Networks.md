@@ -8,10 +8,10 @@ country-code: GB
 companies-house: 05529842
 founded: 2005
 sources-verified: 2026-07-05
-postcode: GU21 7SA
-lat: 51.31272
-lon: -0.59301
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (GU21 7SA) is in South East
 tags:
   - defence
   - mbr-ads

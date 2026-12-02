@@ -9,10 +9,10 @@ country-code: GB
 founded: 1984
 size: large
 sources-verified: 2026-07-04
-postcode: B98 9HJ
-lat: 52.31802
-lon: -1.89123
-location-source: companies-house
+lat: 51.81711
+lon: -0.81066
+location-source: town
+location-note: placed at Aylesbury, named on the entry; the registered office (B98 9HJ) is in West Midlands
 tags:
   - defence
   - space

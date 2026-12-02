@@ -10,10 +10,10 @@ country-code: GB
 founded: 2016
 size: medium
 sources-verified: 2026-07-03
-postcode: SO53 3TG
-lat: 50.96751
-lon: -1.38321
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (SO53 3TG) is in South East
 tags:
   - defence
   - ai

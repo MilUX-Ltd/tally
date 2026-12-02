@@ -10,10 +10,10 @@ country-code: GB
 size: small
 headcount: 68
 sources-verified: 2026-07-04
-postcode: CB1 2GE
-lat: 52.19406
-lon: 0.13628
-location-source: companies-house
+lat: 58.59501
+lon: -3.5211
+location-source: town
+location-note: placed at Thurso, named on the entry; the registered office (CB1 2GE) is in East of England
 tags:
   - defence
   - hardware

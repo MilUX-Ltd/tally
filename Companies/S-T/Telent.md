@@ -11,10 +11,10 @@ founded: 2006
 size: large
 headcount: ~2,500
 sources-verified: 2026-06-29
-postcode: SG1 2ST
-lat: 51.89884
-lon: -0.21317
-location-source: companies-house
+lat: 52.28345
+lon: -1.58923
+location-source: town
+location-note: placed at Warwick, named on the entry; the registered office (SG1 2ST) is in East of England
 tags:
   - defence
   - comms

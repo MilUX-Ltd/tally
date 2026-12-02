@@ -10,10 +10,10 @@ country-code: GB
 founded: 2019
 size: small
 sources-verified: 2026-07-04
-postcode: CV8 1LY
-lat: 52.34968
-lon: -1.58333
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (CV8 1LY) is in West Midlands
 tags:
   - defence
   - data

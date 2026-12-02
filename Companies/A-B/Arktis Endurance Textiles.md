@@ -11,10 +11,10 @@ founded: 1985
 size: medium
 headcount: 11-50
 sources-verified: 2026-07-04
-postcode: BT42 3JL
-lat: 54.80884
-lon: -6.22466
-location-source: companies-house
+lat: 50.72258
+lon: -3.5326
+location-source: town
+location-note: placed at Exeter, named on the entry; the registered office (BT42 3JL) is in Northern Ireland
 tags:
   - defence
   - land

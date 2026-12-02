@@ -10,10 +10,10 @@ country-code: GB
 founded: 1895
 size: small
 sources-verified: 2026-07-04
-postcode: CR4 4HR
-lat: 51.38925
-lon: -0.16485
-location-source: companies-house
+lat: 55.94285
+lon: -3.04931
+location-source: town
+location-note: placed at Musselburgh, named on the entry; the registered office (CR4 4HR) is in London
 tags:
   - defence
   - air
