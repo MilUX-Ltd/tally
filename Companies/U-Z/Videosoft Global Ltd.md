@@ -9,10 +9,10 @@ uk-region: London
 country-code: GB
 size: small
 sources-verified: 2026-07-16
-postcode: HP9 1NB
-lat: 51.60138
-lon: -0.63851
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (HP9 1NB) is in South East
 tags:
   - defence
   - software

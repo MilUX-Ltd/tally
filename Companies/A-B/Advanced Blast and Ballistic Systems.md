@@ -10,10 +10,10 @@ founded: 2009
 size: micro
 headcount: ~5
 sources-verified: 2026-07-03
-postcode: SY11 3LT
-lat: 52.92462
-lon: -2.99713
-location-source: companies-house
+lat: 53.01772
+lon: -1.73173
+location-source: town
+location-note: placed at Ashbourne, named on the entry; the registered office (SY11 3LT) is in West Midlands
 tags:
   - defence
   - land

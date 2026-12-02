@@ -9,10 +9,10 @@ country-code: GB
 founded: 2023
 size: micro
 sources-verified: 2026-07-04
-postcode: WC2H 9JQ
-lat: 51.5149
-lon: -0.12362
-location-source: companies-house
+lat: 51.45313
+lon: -2.60098
+location-source: town
+location-note: placed at Bristol, named on the entry; the registered office (WC2H 9JQ) is in London
 tags:
   - defence
   - ai

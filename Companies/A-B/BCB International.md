@@ -10,10 +10,10 @@ country-code: GB
 founded: 1979
 size: medium
 sources-verified: 2026-07-04
-postcode: DE72 3QJ
-lat: 52.87944
-lon: -1.336
-location-source: companies-house
+lat: 51.48
+lon: -3.17686
+location-source: town
+location-note: placed at Cardiff, named on the entry; the registered office (DE72 3QJ) is in East Midlands
 tags:
   - defence
   - manufacturing

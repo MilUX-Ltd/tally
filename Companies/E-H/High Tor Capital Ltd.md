@@ -10,10 +10,10 @@ country-code: GB
 founded: 2024
 size: micro
 sources-verified: 2026-07-04
-postcode: OX1 1JD
-lat: 51.75256
-lon: -1.26567
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (OX1 1JD) is in South East
 tags:
   - defence
   - size-micro

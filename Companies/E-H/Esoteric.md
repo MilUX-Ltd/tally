@@ -11,10 +11,10 @@ founded: 1998
 size: small
 headcount: 13
 sources-verified: 2026-07-04
-postcode: SE1 9SG
-lat: 51.50496
-lon: -0.08762
-location-source: companies-house
+lat: 51.31835
+lon: -0.55813
+location-source: town
+location-note: placed at Woking, named on the entry; the registered office (SE1 9SG) is in London
 tags:
   - defence
   - cyber

@@ -9,10 +9,10 @@ country-code: GB
 founded: 2019
 size: small
 sources-verified: 2026-07-16
-postcode: SK10 1JE
-lat: 53.25955
-lon: -2.12082
-location-source: companies-house
+lat: 51.60638
+lon: -1.24264
+location-source: town
+location-note: placed at Didcot, named on the entry; the registered office (SK10 1JE) is in North West
 tags:
   - defence
   - space

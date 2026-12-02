@@ -10,10 +10,10 @@ country-code: GB
 founded: 2021
 size: micro
 sources-verified: 2026-07-04
-postcode: BB1 5QB
-lat: 53.75983
-lon: -2.45381
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (BB1 5QB) is in North West
 tags:
   - defence
   - training

@@ -10,10 +10,10 @@ country-code: GB
 founded: 2011
 size: small
 sources-verified: 2026-07-04
-postcode: RG2 6GF
-lat: 51.42315
-lon: -0.99411
-location-source: companies-house
+lat: 52.20486
+lon: 0.11968
+location-source: town
+location-note: placed at Cambridge, named on the entry; the registered office (RG2 6GF) is in South East
 tags:
   - defence
   - radar

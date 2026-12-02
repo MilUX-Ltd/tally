@@ -10,10 +10,10 @@ country-code: GB
 founded: 2008
 size: small
 sources-verified: 2026-07-04
-postcode: TN30 6SY
-lat: 51.10407
-lon: 0.68029
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (TN30 6SY) is in South East
 tags:
   - defence
   - training

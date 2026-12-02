@@ -11,10 +11,10 @@ founded: 1957
 size: large
 headcount: ~1300
 sources-verified: 2026-07-04
-postcode: W1W 8AJ
-lat: 51.51611
-lon: -0.13991
-location-source: companies-house
+lat: 52.28345
+lon: -1.58923
+location-source: town
+location-note: placed at Warwick, named on the entry; the registered office (W1W 8AJ) is in London
 tags:
   - defence
   - simulation

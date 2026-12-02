@@ -11,10 +11,10 @@ founded: 1985
 size: medium
 headcount: 160-180
 sources-verified: 2026-07-04
-postcode: OX29 4GF
-lat: 51.78274
-lon: -1.38671
-location-source: companies-house
+lat: 53.69509
+lon: -2.46733
+location-source: town
+location-note: placed at Darwen, named on the entry; the registered office (OX29 4GF) is in South East
 tags:
   - defence
   - size-medium

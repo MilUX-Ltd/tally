@@ -9,10 +9,10 @@ country-code: GB
 founded: 2024
 size: micro
 sources-verified: 2026-07-04
-postcode: B61 8ES
-lat: 52.33597
-lon: -2.05908
-location-source: companies-house
+lat: 51.91636
+lon: -0.66146
+location-source: town
+location-note: placed at Leighton Buzzard, named on the entry; the registered office (B61 8ES) is in West Midlands
 tags:
   - defence
   - test-evaluation

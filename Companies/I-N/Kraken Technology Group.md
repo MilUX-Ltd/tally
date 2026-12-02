@@ -10,10 +10,10 @@ country-code: GB
 founded: 2020
 size: small
 sources-verified: 2026-07-04
-postcode: SW15 2SH
-lat: 51.46066
-lon: -0.21555
-location-source: companies-house
+lat: 50.85235
+lon: -1.17591
+location-source: town
+location-note: placed at Fareham, named on the entry; the registered office (SW15 2SH) is in London
 tags:
   - defence
   - maritime

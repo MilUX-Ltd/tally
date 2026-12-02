@@ -10,10 +10,10 @@ country-code: GB
 founded: 1975
 size: medium
 sources-verified: 2026-07-03
-postcode: LS1 4DL
-lat: 53.79615
-lon: -1.55076
-location-source: companies-house
+lat: 51.99245
+lon: -2.15758
+location-source: town
+location-note: placed at Tewkesbury, named on the entry; the registered office (LS1 4DL) is in Yorkshire and The Humber
 tags:
   - defence
   - counter-uas

@@ -10,10 +10,10 @@ country-code: GB
 founded: 2003
 size: small
 sources-verified: 2026-07-04
-postcode: WC2A 2JR
-lat: 51.51445
-lon: -0.11177
-location-source: companies-house
+lat: 51.0621
+lon: -0.3281
+location-source: town
+location-note: placed at Horsham, named on the entry; the registered office (WC2A 2JR) is in London
 tags:
   - defence
   - cyber

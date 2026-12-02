@@ -10,10 +10,10 @@ country-code: GB
 size: large
 headcount: 5000
 sources-verified: 2026-07-04
-postcode: W1U 1QX
-lat: 51.51619
-lon: -0.14809
-location-source: companies-house
+lat: 51.45313
+lon: -2.60098
+location-source: town
+location-note: placed at Bristol, named on the entry; the registered office (W1U 1QX) is in London
 tags:
   - defence
   - maritime
