@@ -10,10 +10,10 @@ country-code: GB
 founded: 2001
 size: small
 sources-verified: 2026-07-04
-postcode: CT5 3JF
-lat: 51.35776
-lon: 1.05773
-location-source: companies-house
+lat: 53.72989
+lon: -0.57312
+location-source: town
+location-note: placed at Brough, named on the entry; the registered office (CT5 3JF) is in South East
 tags:
   - defence
   - manufacturing

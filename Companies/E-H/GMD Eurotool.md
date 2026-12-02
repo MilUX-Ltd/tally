@@ -10,10 +10,10 @@ country-code: GB
 founded: 2002
 size: small
 sources-verified: 2026-07-04
-postcode: EC2Y 8AT
-lat: 51.51954
-lon: -0.09125
-location-source: companies-house
+lat: 50.37001
+lon: -4.14207
+location-source: town
+location-note: placed at Plymouth, named on the entry; the registered office (EC2Y 8AT) is in London
 tags:
   - defence
   - manufacturing

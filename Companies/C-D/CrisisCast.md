@@ -10,10 +10,10 @@ country-code: GB
 founded: 2013
 size: micro
 sources-verified: 2026-07-04
-postcode: TN32 5RA
-lat: 50.99284
-lon: 0.53496
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (TN32 5RA) is in South East
 tags:
   - defence
   - training

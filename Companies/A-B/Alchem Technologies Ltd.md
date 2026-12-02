@@ -11,10 +11,10 @@ founded: 2023
 size: micro
 headcount: 5
 sources-verified: 2026-07-03
-postcode: KT24 6QX
-lat: 51.27841
-lon: -0.43525
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (KT24 6QX) is in South East
 tags:
   - defence
   - data

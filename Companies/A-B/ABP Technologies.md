@@ -10,10 +10,10 @@ country-code: GB
 founded: 1966
 size: small
 sources-verified: 2026-07-03
-postcode: WR3 8YB
-lat: 52.21882
-lon: -2.19475
-location-source: companies-house
+lat: 50.71893
+lon: -1.97983
+location-source: town
+location-note: placed at Poole, named on the entry; the registered office (WR3 8YB) is in West Midlands
 tags:
   - defence
   - land

@@ -10,10 +10,10 @@ country-code: GB
 founded: 2009
 size: micro
 sources-verified: 2026-07-05
-postcode: N1 7GU
-lat: 51.53074
-lon: -0.09371
-location-source: companies-house
+lat: 53.54554
+lon: -2.62969
+location-source: town
+location-note: placed at Wigan, named on the entry; the registered office (N1 7GU) is in London
 tags:
   - defence
   - mbr-ads

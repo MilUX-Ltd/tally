@@ -10,10 +10,10 @@ country-code: GB
 founded: 1996
 size: medium
 sources-verified: 2026-07-04
-postcode: G3 7YE
-lat: 55.86787
-lon: -4.27989
-location-source: companies-house
+lat: 51.08108
+lon: -4.05838
+location-source: town
+location-note: placed at Barnstaple, named on the entry; the registered office (G3 7YE) is in Scotland
 tags:
   - defence
   - manufacturing

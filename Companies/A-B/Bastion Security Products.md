@@ -10,10 +10,10 @@ country-code: GB
 founded: 2013
 size: small
 sources-verified: 2026-07-04
-postcode: SY6 6NJ
-lat: 52.58928
-lon: -2.79164
-location-source: companies-house
+lat: 54.97801
+lon: -1.61019
+location-source: town
+location-note: placed at Newcastle upon Tyne, named on the entry; the registered office (SY6 6NJ) is in West Midlands
 tags:
   - defence
   - hardware

@@ -9,10 +9,10 @@ uk-region: East Midlands
 country-code: GB
 size: small
 sources-verified: 2026-07-04
-postcode: CV34 4EW
-lat: 52.28151
-lon: -1.58645
-location-source: companies-house
+lat: 53.0988
+lon: -1.24439
+location-source: town
+location-note: placed at Kirkby-in-Ashfield, named on the entry; the registered office (CV34 4EW) is in West Midlands
 tags:
   - defence
   - manufacturing

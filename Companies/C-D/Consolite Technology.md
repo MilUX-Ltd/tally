@@ -10,10 +10,10 @@ country-code: GB
 founded: 1980
 size: small
 sources-verified: 2026-07-04
-postcode: LA12 9BN
-lat: 54.19203
-lon: -3.08487
-location-source: companies-house
+lat: 51.0851
+lon: -2.31297
+location-source: town
+location-note: placed at Zeals, named on the entry; the registered office (LA12 9BN) is in North West
 tags:
   - defence
   - maritime

@@ -11,10 +11,10 @@ founded: 2018
 size: small
 headcount: 70+
 sources-verified: 2026-07-04
-postcode: GU2 7RF
-lat: 51.24165
-lon: -0.61254
-location-source: companies-house
+lat: 51.90073
+lon: -2.07669
+location-source: town
+location-note: placed at Cheltenham, named on the entry; the registered office (GU2 7RF) is in South East
 tags:
   - defence
   - software

@@ -10,10 +10,10 @@ country-code: GB
 founded: 2017
 size: small
 sources-verified: 2026-07-04
-postcode: WD17 1HP
-lat: 51.65977
-lon: -0.39749
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (WD17 1HP) is in East of England
 tags:
   - defence
   - data

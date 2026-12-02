@@ -10,10 +10,10 @@ country-code: GB
 founded: 2019
 size: micro
 sources-verified: 2026-07-04
-postcode: EC2A 4NE
-lat: 51.52562
-lon: -0.0836
-location-source: companies-house
+lat: 50.90489
+lon: -1.40431
+location-source: town
+location-note: placed at Southampton, named on the entry; the registered office (EC2A 4NE) is in London
 tags:
   - defence
   - data

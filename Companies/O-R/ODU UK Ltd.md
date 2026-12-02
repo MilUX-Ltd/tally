@@ -10,10 +10,10 @@ country-code: GB
 founded: 1998
 size: micro
 sources-verified: 2026-07-05
-postcode: LE11 1JR
-lat: 52.77838
-lon: -1.19979
-location-source: companies-house
+lat: 53.34171
+lon: -2.7313
+location-source: town
+location-note: placed at Runcorn, named on the entry; the registered office (LE11 1JR) is in East Midlands
 tags:
   - defence
   - mbr-ads

@@ -7,10 +7,10 @@ hq: Bristol, United Kingdom
 uk-region: South West
 country-code: GB
 sources-verified: 2026-07-05
-postcode: WR5 2RY
-lat: 52.17573
-lon: -2.18763
-location-source: companies-house
+lat: 51.45313
+lon: -2.60098
+location-source: town
+location-note: placed at Bristol, named on the entry; the registered office (WR5 2RY) is in West Midlands
 tags:
   - defence
   - software

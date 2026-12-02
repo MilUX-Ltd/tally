@@ -10,10 +10,10 @@ country-code: GB
 founded: 2024
 size: micro
 sources-verified: 2026-07-03
-postcode: HP18 0XB
-lat: 51.84325
-lon: -0.97314
-location-source: companies-house
+lat: 51.50741
+lon: -0.12772
+location-source: town
+location-note: placed at London, named on the entry; the registered office (HP18 0XB) is in South East
 tags:
   - defence
   - counter-uas

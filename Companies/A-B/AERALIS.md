@@ -10,10 +10,10 @@ country-code: GB
 founded: 2015
 size: small
 sources-verified: 2026-07-03
-postcode: W1K 7DA
-lat: 51.51316
-lon: -0.15635
-location-source: companies-house
+lat: 51.45313
+lon: -2.60098
+location-source: town
+location-note: placed at Bristol, named on the entry; the registered office (W1K 7DA) is in London
 tags:
   - defence
   - air

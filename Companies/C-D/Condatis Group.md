@@ -10,10 +10,10 @@ country-code: GB
 founded: 2013
 size: medium
 sources-verified: 2026-07-04
-postcode: SW1H 0DB
-lat: 51.49998
-lon: -0.13345
-location-source: companies-house
+lat: 55.95334
+lon: -3.18911
+location-source: town
+location-note: placed at Edinburgh, named on the entry; the registered office (SW1H 0DB) is in London
 tags:
   - defence
   - cyber
