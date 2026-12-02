@@ -9,7 +9,7 @@ uk-region: South West
 country-code: GB
 founded: 2016
 size: small
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 postcode: GL54 3QR
 lat: 51.78907
 lon: -1.7731
@@ -33,7 +33,7 @@ tags:
 
 ## What they do
 
-UAVTEK designs and manufactures unmanned aerial and ground systems for military and government users, from nano-drones to fixed-wing VTOL aircraft. The company describes itself as a UK sovereign, veteran-owned manufacturer and positions itself as airframe-agnostic, using a single ground controller and a common operating system across its fleet to cut training time. Its systems use a proprietary AES-256 encrypted radio for electronic warfare resistance. The registered office is in Gloucestershire (the company's brief noted Bicester; public records place the HQ in Cheltenham/Aldsworth, so the real HQ is recorded here).
+UAVTEK designs and manufactures unmanned aerial and ground systems for military and government users, from nano-drones to fixed-wing VTOL aircraft. Its website also presents its UAV solutions for industries ranging from agriculture and infrastructure to security and logistics. The company describes itself as a UK sovereign, veteran-owned manufacturer and positions itself as airframe-agnostic, using a single ground controller and a common operating system across its fleet to cut training time. Its systems use a proprietary AES-256 encrypted radio for electronic warfare resistance. The registered office is in Gloucestershire (the company's brief noted Bicester; public records place the HQ in Cheltenham/Aldsworth, so the real HQ is recorded here).
 
 ## Products and solutions
 
@@ -51,4 +51,4 @@ UAVTEK designs and manufactures unmanned aerial and ground systems for military 
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (uavtek.com), UAVTEK LinkedIn company page, Companies House (UAVTEK Limited, number 10445956, registered office Harvest Barn Farm, Aldsworth, Cheltenham GL54 3QR), BAE Systems, Army Technology.
+Public information verified 2026-12-02. Company website (uavtek.com), UAVTEK LinkedIn company page, Companies House (UAVTEK Limited, number 10445956, registered office Harvest Barn Farm, Aldsworth, Cheltenham GL54 3QR), BAE Systems, Army Technology.

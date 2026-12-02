@@ -9,7 +9,7 @@ uk-region: London
 country-code: GB
 founded: 2022
 size: small
-sources-verified: 2026-06-29
+sources-verified: 2026-12-02
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -27,7 +27,7 @@ tags:
 
 # Tiberius Aerospace
 
-> Defence technology company developing the Sceptre extended-range precision-guided 155mm ramjet artillery munition, with the UK MoD as launch customer.
+> Defence technology company developing the Sceptre extended-range precision-guided 155mm ramjet artillery munition, with the UK MoD as launch customer, alongside the Invictus multi-mission missile, an autonomous vertical launch system and the GRAIL defence analytics platform.
 
 ## What they do
 
@@ -36,6 +36,9 @@ Tiberius Aerospace develops next-generation precision weapons, missile systems, 
 ## Products and solutions
 
 - **Sceptre (TRBM 155HG)** - extended-range precision-guided 155mm ramjet artillery munition. Publicly stated to reach speeds around Mach 3.5, altitudes above 65,000 feet and ranges up to 150km depending on payload, compatible with NATO-standard 155mm systems. Uses a liquid-fuelled multi-fuel ramjet (diesel, JP-4, JP-8) and is stated to deliver a circular error probability under 5m, including in GPS-contested conditions.
+- **Invictus** - canister-launched, multi-mission missile, stated to deliver precision payloads beyond 140km.
+- **Autonomous vertical launch system** - presented on the company's website alongside Sceptre and Invictus.
+- **GRAIL** - defence analytics platform.
 
 ## Frameworks, accreditations and memberships
 
@@ -53,4 +56,4 @@ Tiberius Aerospace develops next-generation precision weapons, missile systems, 
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (tiberius.com), Companies House (Tiberius Aerospace Limited, number 16107264, 21 Holborn Viaduct, London EC1A 2DY, incorporated 28 November 2024), ADS Group member listing, The Defense Post, EDR Magazine, UK Defence Journal.
+Public information verified 2026-12-02. Company website (tiberius.com), Companies House (Tiberius Aerospace Limited, number 16107264, 21 Holborn Viaduct, London EC1A 2DY, incorporated 28 November 2024), ADS Group member listing, The Defense Post, EDR Magazine, UK Defence Journal.
