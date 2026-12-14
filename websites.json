@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "checked": {
   "websites": 2086,
-  "ok": 1808,
-  "gone": 24,
-  "uncertain": 254
+  "ok": 1809,
+  "gone": 25,
+  "uncertain": 252
  },
  "dead": [
   {
@@ -86,6 +86,12 @@
    "since": "2026-11-20"
   },
   {
+   "name": "Phoenix Software Ltd",
+   "url": "https://www.phoenixs.co.uk",
+   "reason": "not-found",
+   "since": "2026-12-07"
+  },
+  {
    "name": "Pinnacle Atlas Ltd",
    "url": "https://www.pinnacleatlas.com",
    "reason": "no-such-host",
@@ -162,11 +168,18 @@
  ],
  "pending": [
   {
-   "name": "Phoenix Software Ltd",
-   "url": "https://www.phoenixs.co.uk",
+   "name": "Metis Europe Ltd",
+   "url": "http://www.metis-europe.com",
+   "result": "dead",
+   "reason": "no-such-host",
+   "since": "2026-12-14"
+  },
+  {
+   "name": "SKD Systems",
+   "url": "https://skd.systems",
    "result": "dead",
    "reason": "not-found",
-   "since": "2026-12-07"
+   "since": "2026-12-14"
   }
  ]
 }
