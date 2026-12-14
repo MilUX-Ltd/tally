@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
  "source": "Companies House Public Data API",
  "checked": {
@@ -45,12 +45,6 @@
    "status": "administration"
   },
   {
-   "name": "AYR Orbis Limited",
-   "ch": "04268340",
-   "status": "active",
-   "detail": "active-proposal-to-strike-off"
-  },
-  {
    "name": "Broder Aerospace Ltd",
    "ch": "12431752",
    "status": "active",
@@ -65,12 +59,6 @@
    "name": "C3 Systems Consulting Ltd",
    "ch": "07084523",
    "status": "liquidation"
-  },
-  {
-   "name": "iDirect",
-   "ch": "04338596",
-   "status": "active",
-   "detail": "active-proposal-to-strike-off"
   },
   {
    "name": "Logically",
@@ -362,16 +350,16 @@
     "year": 2026,
     "partial": true,
     "formed": {
-     "total": 162,
+     "total": 164,
      "25400": 7,
      "30400": 3,
-     "84220": 153
+     "84220": 155
     },
     "dissolved": {
-     "total": 168,
+     "total": 172,
      "25400": 14,
      "30400": 12,
-     "84220": 148
+     "84220": 152
     }
    }
   ]
