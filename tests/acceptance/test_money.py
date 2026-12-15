@@ -110,6 +110,11 @@ class MoneyJson(unittest.TestCase):
                 self.assertIsInstance(a["value"], int)
                 self.assertTrue(a["url"] is None or a["url"].startswith("https://"))
 
+    def test_every_award_has_a_title(self):
+        for name, awards in self.doc["companies"].items():
+            for a in awards:
+                self.assertTrue(a["title"].strip(), f"blank title on an award to {name}: {a['url']}")
+
     def test_no_personal_data(self):
         text = self.raw.decode("utf-8")
         self.assertIsNone(re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", text))
@@ -120,6 +125,19 @@ class Rules(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.b = load_builder()
+
+    def test_award_title_never_blank(self):
+        title = self.b.award_title
+        self.assertEqual(title({"tender": {"title": " Radar  spares "}}, {}), "Radar spares")
+        self.assertEqual(title({"tender": {"title": "Tender"}}, {"title": "Award"}), "Award")
+        # Find a Tender often leaves every title empty and describes the purchase instead.
+        self.assertEqual(title({"tender": {"description": "Provision of licences"}},
+                               {"title": None, "description": ""}, [{"title": None}]),
+                         "Provision of licences")
+        self.assertEqual(title({"tender": {}}, {}, [{"title": "Contract title"}]), "Contract title")
+        self.assertEqual(title({"id": "079274-2025-abc", "tender": {}}, {}),
+                         "Award notice 079274-2025")
+        self.assertEqual(title({}, {}), "Award notice")
 
     def test_allowlist(self):
         allow = self.b.ALLOW_RE

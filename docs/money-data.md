@@ -32,7 +32,7 @@ Awards dated from 1 January 2023 to the build date, by award date. Years are cal
 - `regions.<year>.<region>`: total value and number of awards, the part won by Tally companies (`tally_value`, `tally_count`), and up to five top suppliers. `sme_value`, `sme_count`, `large_value` and `large_count` give the money and awards to suppliers of each size; the rest of `value` and `count` is size not known.
 - `overseas.<year>.<country>`: the same for suppliers outside the UK.
 - `unplaced.<year>`: value and count that could not be placed.
-- `companies.<Tally company>`: each award with date, value, buyer, title and the public notice link.
+- `companies.<Tally company>`: each award with date, value, buyer, title and the public notice link. The title is the notice's title; where a notice gives none, the start of its description (up to 200 characters), and failing that the notice reference.
 - `excluded`: the number of framework or DPS awards and non-sterling awards left out.
 
 ## Known gaps
