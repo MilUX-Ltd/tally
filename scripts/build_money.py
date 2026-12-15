@@ -584,6 +584,27 @@ def is_framework(release, award=None):
     return False
 
 
+def award_title(release, award, contracts=()):
+    """The award's title, never blank.
+
+    Find a Tender often leaves every title empty and puts what was bought in the tender
+    description. Titles come first, then descriptions, then the notice reference.
+    """
+    tender = release.get("tender") or {}
+    candidates = [award.get("title"), tender.get("title")]
+    candidates += [c.get("title") for c in contracts]
+    candidates += [lot.get("title") for lot in tender.get("lots") or []]
+    candidates += [award.get("description"), tender.get("description")]
+    candidates += [c.get("description") for c in contracts]
+    for c in candidates:
+        c = norm_space(c).lstrip("•·-*– ").strip()
+        if c:
+            return c
+    m = re.match(r"([0-9]{6}-[0-9]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+                 release.get("id") or "")
+    return f"Award notice {m.group(1)}" if m else "Award notice"
+
+
 def notice_url(release, award, source):
     for d in (award.get("documents") or []) + ((release.get("tender") or {}).get("documents") or []):
         u = d.get("url") or ""
@@ -774,7 +795,7 @@ def extract(cache, today, log, period_from=START):
                 rows.append({
                     "source": source, "ocid": r.get("ocid"), "award": a.get("id"),
                     "date": d.isoformat(), "value": share, "buyer": b,
-                    "title": norm_space(a.get("title")) or title,
+                    "title": award_title(r, a, cs),
                     "url": notice_url(r, a, source), **sup,
                 })
     # Cross-source duplicates: same ocid, or same supplier, value and award date.
@@ -1029,7 +1050,7 @@ def build(args, log):
         if r["tally"]:
             companies[r["tally"]].append({
                 "date": r["date"], "value": round(r["value"]), "buyer": r["buyer"],
-                "title": r["title"][:200], "url": r["url"],
+                "title": r["title"][:200].rstrip(), "url": r["url"],
             })
     for k in companies:
         companies[k].sort(key=lambda x: (x["date"], x["value"]), reverse=True)
