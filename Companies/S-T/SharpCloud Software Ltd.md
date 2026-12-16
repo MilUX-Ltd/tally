@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: SharpCloud Software Ltd
-website: https://www.sharpcloud.com
+website: https://lumivero.com/products/sharpcloud/
 hq: London, United Kingdom
 uk-region: London
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-16
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -31,8 +31,8 @@ SharpCloud transforms complex data into interactive visual stories to support de
 
 ## Links
 
-- Website: https://www.sharpcloud.com
+- Website: https://lumivero.com/products/sharpcloud/
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-16. ADS Group members directory (snapshot, 2026-05-15).

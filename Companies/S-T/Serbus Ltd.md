@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Serbus Ltd
-website: https://serbusgroup.com/
+website: https://serbussecure.com/
 hq: Hereford, United Kingdom
 uk-region: West Midlands
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-16
 lat: 52.05598
 lon: -2.71755
 location-source: town
@@ -33,8 +33,8 @@ Serbus designs and deploys resilient communications infrastructure and ICT/OT ne
 
 ## Links
 
-- Website: https://serbusgroup.com/
+- Website: https://serbussecure.com/
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-16. ADS Group members directory (snapshot, 2026-05-15).

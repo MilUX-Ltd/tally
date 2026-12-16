@@ -1,12 +1,12 @@
 ---
 type: organisation
 name: Siemens PLC
-website: https://www.siemens.co.uk
+website: https://www.siemens.com/uk/en.html
 hq: Munich, Germany
 uk-region: North West
 country-code: GB
 size: large
-sources-verified: 2026-06-30
+sources-verified: 2026-12-16
 location-source: region
 location-note: UK location not published
 tags:
@@ -37,8 +37,8 @@ Siemens PLC operates across energy, smart infrastructure, digital industries and
 
 ## Links
 
-- Website: https://www.siemens.co.uk
+- Website: https://www.siemens.com/uk/en.html
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15); public company information.
+Public information verified 2026-12-16. ADS Group members directory (snapshot, 2026-05-15); public company information.
