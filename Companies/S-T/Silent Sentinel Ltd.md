@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Silent Sentinel Ltd
-website: https://www.silentsentinel.com
+website: https://www.pelco.com/silent-sentinel
 hq: Stanstead Abbotts, United Kingdom
 uk-region: East of England
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-16
 lat: 51.78848
 lon: 0.00993
 location-source: town
@@ -43,8 +43,8 @@ Silent Sentinel develops and manufactures surveillance platforms for homeland se
 
 ## Links
 
-- Website: https://www.silentsentinel.com
+- Website: https://www.pelco.com/silent-sentinel
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-16. ADS Group members directory (snapshot, 2026-05-15).
