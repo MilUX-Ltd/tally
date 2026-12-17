@@ -6,7 +6,7 @@ hq: Cheltenham, United Kingdom
 uk-region: South West
 country-code: GB
 size: micro
-sources-verified: 2026-06-30
+sources-verified: 2026-12-17
 lat: 51.90073
 lon: -2.07669
 location-source: town
@@ -25,7 +25,7 @@ tags:
 
 ## What they do
 
-TRAPDOOR Labs specialises in the design and development of cyber security software, with a focus on research-led solutions tailored to the requirements of defence and security customers. The company is based in Cheltenham, the UK's principal signals intelligence and cyber hub.
+TRAPDOOR Labs specialises in the design and development of cyber security software, with a focus on research-led solutions tailored to the requirements of defence and security customers. The company is based in Cheltenham, the UK's principal signals intelligence and cyber hub. Its website also offers bespoke software engineering and presents Howl as its flagship product.
 
 ## Frameworks, accreditations and memberships
 
@@ -37,4 +37,4 @@ TRAPDOOR Labs specialises in the design and development of cyber security softwa
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-17. ADS Group members directory (snapshot, 2026-05-15).
