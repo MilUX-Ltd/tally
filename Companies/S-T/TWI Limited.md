@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: TWI Limited
-website: https://www.twi.co.uk
+website: https://www.twi-global.com/
 hq: Cambridge, UK
 uk-region: East of England
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-17
 lat: 52.19758
 lon: 0.13915
 location-source: town
@@ -36,8 +36,8 @@ TWI (The Welding Institute) conducts applied research and provides technology se
 
 ## Links
 
-- Website: https://www.twi.co.uk
+- Website: https://www.twi-global.com/
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-17. ADS Group members directory (snapshot, 2026-05-15).
