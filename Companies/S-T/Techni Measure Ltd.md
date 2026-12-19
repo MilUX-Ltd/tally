@@ -5,7 +5,7 @@ website: https://www.technimeasure.co.uk
 hq: Doncaster, United Kingdom
 uk-region: Yorkshire and The Humber
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-19
 lat: 53.52272
 lon: -1.13235
 location-source: town
@@ -29,7 +29,7 @@ tags:
 
 ## What they do
 
-Techni Measure supplies a wide range of sensors covering strain, vibration, acceleration, load, force, displacement, pressure, torque, inertia, orientation and temperature. The company also provides signal conditioning, wireless instrumentation systems, calibration services and electromagnetic shakers for structural excitation.
+Techni Measure supplies a wide range of sensors covering strain, vibration, acceleration, load, force, displacement, pressure, torque, inertia, orientation and temperature. The company also provides signal conditioning, wireless instrumentation systems, calibration services and electromagnetic shakers for structural excitation. Its website describes it as a provider of high-precision industrial measurement solutions since 1971, with sensors and instrumentation tailored to various industrial applications.
 
 ## Frameworks, accreditations and memberships
 
@@ -42,4 +42,4 @@ Techni Measure supplies a wide range of sensors covering strain, vibration, acce
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-19. ADS Group members directory (snapshot, 2026-05-15).

@@ -5,7 +5,7 @@ website: https://www.tapeswitch.co.uk
 hq: Chorley, United Kingdom
 uk-region: North West
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-19
 lat: 53.65433
 lon: -2.63281
 location-source: town
@@ -25,7 +25,7 @@ tags:
 
 ## What they do
 
-Tapeswitch supplies advanced safety solutions for aviation ground support, including sensing edges, safety mats, bumpers and custom guarding systems for scissor lifts, maintenance platforms and other GSE machinery. The company focuses on protecting personnel, equipment and assets in Maintenance, Repair and Overhaul environments.
+Tapeswitch supplies advanced safety solutions for aviation ground support, including sensing edges, safety mats, bumpers and custom guarding systems for scissor lifts, maintenance platforms and other GSE machinery. The company focuses on protecting personnel, equipment and assets in Maintenance, Repair and Overhaul environments. Its website now says its products protect people, equipment and critical processes across a wide range of industries.
 
 ## Products and solutions
 
@@ -43,4 +43,4 @@ Tapeswitch supplies advanced safety solutions for aviation ground support, inclu
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-19. ADS Group members directory (snapshot, 2026-05-15).
