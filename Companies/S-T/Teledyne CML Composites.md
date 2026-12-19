@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Teledyne CML Composites
-website: https://www.teledynecml.com
+website: https://www.teledyne-ade.com/companies/cml-composites
 hq: Thousand Oaks, United States
 uk-region: North West
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-19
 location-source: region
 location-note: UK location not published
 tags:
@@ -40,8 +40,8 @@ Teledyne CML Composites manufactures and repairs glass and carbon fibre componen
 
 ## Links
 
-- Website: https://www.teledynecml.com
+- Website: https://www.teledyne-ade.com/companies/cml-composites
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-19. ADS Group members directory (snapshot, 2026-05-15).

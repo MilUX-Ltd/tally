@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Teledyne Reynolds UK
-website: https://www.teledynereynolds.co.uk
+website: https://www.teledyne-ade.com/companies/reynolds/reynolds-uk
 hq: Newbury, United Kingdom
 uk-region: South East
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-19
 lat: 51.40027
 lon: -1.32305
 location-source: town
@@ -36,8 +36,8 @@ Teledyne Reynolds UK designs and manufactures interconnect solutions spanning si
 
 ## Links
 
-- Website: https://www.teledynereynolds.co.uk
+- Website: https://www.teledyne-ade.com/companies/reynolds/reynolds-uk
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-19. ADS Group members directory (snapshot, 2026-05-15).
