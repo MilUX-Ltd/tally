@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-21",
  "checked": {
-  "websites": 2086,
-  "ok": 1809,
-  "gone": 25,
-  "uncertain": 252
+  "websites": 2087,
+  "ok": 1863,
+  "gone": 27,
+  "uncertain": 197
  },
  "dead": [
   {
@@ -68,6 +68,12 @@
    "since": "2026-11-20"
   },
   {
+   "name": "Metis Europe Ltd",
+   "url": "http://www.metis-europe.com",
+   "reason": "no-such-host",
+   "since": "2026-12-14"
+  },
+  {
    "name": "Needwood Engineering Consulting Ltd",
    "url": "https://www.needwoodengineeringconsultingltd.co.uk",
    "reason": "no-such-host",
@@ -128,6 +134,12 @@
    "since": "2026-11-20"
   },
   {
+   "name": "SKD Systems",
+   "url": "https://skd.systems",
+   "reason": "no-such-host",
+   "since": "2026-12-14"
+  },
+  {
    "name": "Sonovision Ltd",
    "url": "https://www.sonovision.co.uk",
    "reason": "refused",
@@ -168,18 +180,11 @@
  ],
  "pending": [
   {
-   "name": "Metis Europe Ltd",
-   "url": "http://www.metis-europe.com",
-   "result": "dead",
-   "reason": "no-such-host",
-   "since": "2026-12-14"
-  },
-  {
-   "name": "SKD Systems",
-   "url": "https://skd.systems",
+   "name": "Integrated Training Solutions (Global)",
+   "url": "https://www.i-t-s.org.uk/",
    "result": "dead",
    "reason": "not-found",
-   "since": "2026-12-14"
+   "since": "2026-12-21"
   }
  ]
 }
