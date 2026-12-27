@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-27",
+  "note": "Supplier names on award notices that belong to a company Tally lists under another name. scripts/build_money.py credits the award to the Tally company. Add an entry only after checking it at Companies House; see docs/money-data.md.",
+  "source": "Companies House public register",
+  "names": [
+    {
+      "name": "Babcock Land Defence Limited",
+      "companies_house": "09329025",
+      "tally": "Babcock International Group plc",
+      "why": "Companies House, persons with significant control: held through Babcock companies up to Babcock International Group PLC (02342138)."
+    },
+    {
+      "name": "BAE Systems Surface Ships Limited",
+      "companies_house": "06160534",
+      "tally": "BAE Systems plc",
+      "why": "Companies House, persons with significant control: held through BAE Systems Surface Ships (Holdings) Limited and BAE Systems (Holdings) Limited by BAE Systems plc (01470151)."
+    },
+    {
+      "name": "Devonport Royal Dockyard Limited",
+      "companies_house": "02077752",
+      "tally": "Babcock International Group plc",
+      "why": "Companies House, persons with significant control: held through Babcock companies up to Babcock International Group PLC (02342138)."
+    },
+    {
+      "name": "Elbit Systems UK Aerospace & Simulation",
+      "companies_house": "02968071",
+      "tally": "Elbit Systems UK Limited",
+      "why": "Companies House, persons with significant control: held through two ESUK Aerospace and Simulation holding companies by Elbit Systems UK Limited (05241591). Named Ferranti Technologies Limited until 13 January 2022."
+    },
+    {
+      "name": "Kainos Software Limited",
+      "companies_house": "NI019370",
+      "tally": "Kainos Group",
+      "why": "The company number is the one on Tally's Kainos Group page. Held by Kainos Group plc."
+    },
+    {
+      "name": "KNDS Defence UK Limited",
+      "companies_house": "00310308",
+      "tally": "KNDS UK",
+      "why": "Named WFEL Limited until 28 March 2024; Tally's KNDS UK page describes the former WFEL Limited."
+    },
+    {
+      "name": "Leonardo UK Ltd",
+      "companies_house": "02426132",
+      "tally": "Leonardo S.p.A.",
+      "why": "The company number is the one on Tally's Leonardo page. Held by Leonardo S.p.A."
+    },
+    {
+      "name": "Northrop Grumman UK Ltd",
+      "companies_house": "05989428",
+      "tally": "Northrop Grumman Corporation",
+      "why": "The company number is the one on Tally's Northrop Grumman page."
+    },
+    {
+      "name": "Raytheon Systems Limited",
+      "companies_house": "00406809",
+      "tally": "Raytheon UK",
+      "why": "The company number is the one on Tally's Raytheon UK page."
+    },
+    {
+      "name": "Smiths Detection-Watford Limited",
+      "companies_house": "00480992",
+      "tally": "Smiths Detection",
+      "why": "Companies House, persons with significant control: held by Smiths Detection Group Limited (05138140)."
+    }
+  ]
+}

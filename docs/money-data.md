@@ -65,3 +65,11 @@ python3 scripts/build_money.py all --cache <folder outside the repository>
 ```
 
 Raw downloads stay in the cache folder and are never committed. A rerun reads pages already in the cache and does not fetch them again.
+
+## Suppliers that go by another name
+
+`supplier-names.json` lists legal names, with company numbers, that belong to a company Tally lists under a different name. Awards to them are credited to that Tally company, so a subsidiary's award counts for its parent.
+
+- A name goes in only after a person has checked it at Companies House. `why` records what they found.
+- The company number decides first. A name is used only when the notice gives no number, or the same one.
+- `checked` is the date the list was last checked. Check an entry again when a company is sold: the award should follow the company that now holds it.
