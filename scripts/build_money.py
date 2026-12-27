@@ -781,25 +781,26 @@ def implausible(amount, release):
 
 
 def load_award_checks(path=AWARD_CHECKS):
-    """{(notice id, awarded value as published): value to count} from the checked list. A notice
-    the buyer has since changed no longer matches, so it is held back again."""
-    return {(e["notice"], float(e["awarded"])): float(e["count"])
+    """{(notice id, awarded value as published): value to count, or None to leave it out} from
+    the checked list. A notice the buyer has since changed no longer matches its entry."""
+    return {(e["notice"], float(e["awarded"])): None if e["count"] is None else float(e["count"])
             for e in json.loads(path.read_text(encoding="utf-8"))["checked"]}
 
 
 def hold_back(rows, checks, rep):
-    """Leave out implausible awards, unless a person has checked the notice."""
+    """Apply the checked list, and leave out implausible awards nobody has checked."""
     out, seen = [], set()
     for r in rows:
-        if r["implausible"]:
-            key = (r["url"].rstrip("/").rsplit("/", 1)[-1], r["typed"])
-            count = checks.get(key)
+        key = ((r["url"] or "").rstrip("/").rsplit("/", 1)[-1], r["typed"])
+        checked = r["source"] == "cf" and key in checks
+        if checked or r["implausible"]:
+            count = checks[key] if checked else None
             if (r["ocid"], r["award"]) not in seen:
                 seen.add((r["ocid"], r["award"]))
                 # No supplier name: these lines are shown on the public refresh run.
-                rep["held" if count is None else "checked"].append(
+                rep["checked" if checked else "held"].append(
                     f"{r['date']} awarded {gbp(r['typed'])}, contract value {gbp(r['stated'])}"
-                    + ("" if count is None else f", counted {gbp(count)}") + f" {r['url']}")
+                    + (f", counted {gbp(count or 0)}" if checked else "") + f" {r['url']}")
             if count is None:
                 continue
             r["value"] = count / r["sharers"]
@@ -1271,7 +1272,7 @@ def report(rows, rep, doc, log, args):
     log(f"\n== Held back, not counted until checked (see award-checks.json): {len(rep['held'])}")
     for line in rep["held"]:
         log("held: " + line)
-    log(f"\n== Far above the contract value but checked: {len(rep['checked'])}")
+    log(f"\n== Checked by a person (award-checks.json): {len(rep['checked'])}")
     for line in rep["checked"]:
         log("  " + line)
     ft = rep["framework_titles"]
