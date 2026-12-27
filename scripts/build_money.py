@@ -63,6 +63,7 @@ OUT = ROOT / "money.json"
 TALLY = ROOT / "tally-data.json"
 COMPANIES = ROOT / "Companies"
 SUPPLIER_NAMES = ROOT / "supplier-names.json"
+AWARD_CHECKS = ROOT / "award-checks.json"
 
 START = datetime.date(2023, 1, 1)
 ATTRIBUTION = "Contains public sector information licensed under the Open Government Licence v3.0."
@@ -746,6 +747,10 @@ def award_date(award, release):
 
 
 FAR_ABOVE = 10  # an award this many times its notice's contract value is listed in the build log
+# An award this many times its contract value is not counted until a person has checked it.
+HOLD_ABOVE = 100
+HOLD_AWARD = 1_000_000  # smaller awards cannot distort a total, so they are only listed
+HOLD_CONTRACT = 1_000  # buyers type £1 and the like as a placeholder, which says nothing
 
 
 def typed_value(amount, release):
@@ -763,6 +768,43 @@ def typed_value(amount, release):
     if stated > 0 and float(amount) >= FAR_ABOVE * stated:
         return amount, "far above"
     return amount, None
+
+
+def implausible(amount, release):
+    """True when an award is so far above its notice's own contract value that one of the two
+    must be wrong, and nothing on the notice says which."""
+    contract = ((release.get("tender") or {}).get("value") or {})
+    if (contract.get("currency") or "GBP").upper() != "GBP":
+        return False
+    stated = float(contract.get("amount") or 0)
+    return stated >= HOLD_CONTRACT and amount >= HOLD_AWARD and amount >= HOLD_ABOVE * stated
+
+
+def load_award_checks(path=AWARD_CHECKS):
+    """{(notice id, awarded value as published): value to count} from the checked list. A notice
+    the buyer has since changed no longer matches, so it is held back again."""
+    return {(e["notice"], float(e["awarded"])): float(e["count"])
+            for e in json.loads(path.read_text(encoding="utf-8"))["checked"]}
+
+
+def hold_back(rows, checks, rep):
+    """Leave out implausible awards, unless a person has checked the notice."""
+    out, seen = [], set()
+    for r in rows:
+        if r["implausible"]:
+            key = (r["url"].rstrip("/").rsplit("/", 1)[-1], r["typed"])
+            count = checks.get(key)
+            if (r["ocid"], r["award"]) not in seen:
+                seen.add((r["ocid"], r["award"]))
+                # No supplier name: these lines are shown on the public refresh run.
+                rep["held" if count is None else "checked"].append(
+                    f"{r['date']} awarded {gbp(r['typed'])}, contract value {gbp(r['stated'])}"
+                    + ("" if count is None else f", counted {gbp(count)}") + f" {r['url']}")
+            if count is None:
+                continue
+            r["value"] = count / r["sharers"]
+        out.append(r)
+    return out
 
 
 def drop_republished(rows, rep):
@@ -790,7 +832,7 @@ def drop_republished(rows, rep):
     return out
 
 
-def extract(cache, today, log, period_from=START):
+def extract(cache, today, log, period_from=START, checks=None):
     """Return (rows, report). One row per supplier share of a counted award."""
     rows = []
     rep = {
@@ -799,6 +841,7 @@ def extract(cache, today, log, period_from=START):
         "inactive": 0, "no_supplier": 0, "shared": 0, "releases": Counter(), "before_period": 0,
         "dup_pairs": [],
         "framework_titles": [], "pence_slips": [], "far_above": [], "republished": [],
+        "held": [], "checked": [],
     }
     releases = load_releases(cache)
     seen_ocids = {}
@@ -866,9 +909,11 @@ def extract(cache, today, log, period_from=START):
             if len(sups) > 1:
                 rep["shared"] += 1
             typed = float(amount)
+            odd = False
             if source == "cf":
                 amount, slip = typed_value(typed, r)
-                if slip:
+                odd = slip == "far above" and implausible(typed, r)
+                if slip and not odd:
                     rep["pence_slips" if slip == "pence" else "far_above"].append(
                         f"{d} {sups[0]['name'][:40]}: awarded {gbp(typed)}, contract value "
                         f"{gbp(r['tender']['value']['amount'])} {notice_url(r, a, source)}")
@@ -879,9 +924,13 @@ def extract(cache, today, log, period_from=START):
                     "date": d.isoformat(), "value": share, "buyer": b,
                     "title": award_title(r, a, cs),
                     "url": notice_url(r, a, source), "typed": typed,
-                    "published": r.get("date") or "", **sup,
+                    "published": r.get("date") or "", "implausible": odd,
+                    "stated": float(((r.get("tender") or {}).get("value") or {}).get("amount") or 0),
+                    "sharers": len(sups), **sup,
                 })
-    rows = drop_republished(rows, rep)
+    # Held back only now: the later of two copies can be the one that shows the error, and it
+    # must first take the earlier copy out.
+    rows = hold_back(drop_republished(rows, rep), checks or {}, rep)
     # Cross-source duplicates: same ocid, or same supplier, value and award date.
     keyed = {}
     out = []
@@ -1078,7 +1127,7 @@ def build(args, log):
         period_from = max(period_from, args.period_from)
     log(f"coverage: Contracts Finder from {cf_from}, Find a Tender from {fts_from} "
         f"(needed from {fts_since}); period from {period_from}")
-    rows, rep = extract(args.cache, today, log, period_from)
+    rows, rep = extract(args.cache, today, log, period_from, load_award_checks())
     rep["coverage"] = {"cf": str(cf_from), "fts": str(fts_from), "from": str(period_from)}
     fill_scale(rows)
     names, by_ch, by_norm = load_tally()
@@ -1218,6 +1267,13 @@ def report(rows, rep, doc, log, args):
         log(f"\n== {label}: {len(rep[k])}")
         for line in rep[k]:
             log("  " + line)
+    # The refresh workflow shows these lines on its summary page.
+    log(f"\n== Held back, not counted until checked (see award-checks.json): {len(rep['held'])}")
+    for line in rep["held"]:
+        log("held: " + line)
+    log(f"\n== Far above the contract value but checked: {len(rep['checked'])}")
+    for line in rep["checked"]:
+        log("  " + line)
     ft = rep["framework_titles"]
     log(f"\n== Framework or DPS awards excluded: {len(ft)}; a sample:")
     for t in sorted(ft, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[:15]:

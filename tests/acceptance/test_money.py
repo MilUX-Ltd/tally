@@ -458,5 +458,81 @@ class SupplierNames(unittest.TestCase):
         self.assertEqual(self.b.load_supplier_names(set()), ({}, {}))
 
 
+class HeldBackAwards(unittest.TestCase):
+    """Awards far above their notice's own contract value wait for a person to check them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = load_builder()
+
+    def release(self, notice, awarded, contract, published="2025-09-08", suppliers=("Example Radios Ltd",)):
+        link = "https://www.contractsfinder.service.gov.uk/Notice/" + notice
+        return {
+            "ocid": "ocds-b5fd17-" + notice, "id": notice, "date": published,
+            "buyer": {"name": "Ministry of Defence"},
+            "tender": {"title": "Ear defenders", "value": {"amount": contract, "currency": "GBP"},
+                       "procurementMethodDetails": "Call-off from a framework agreement"},
+            "parties": [{"id": n, "name": n, "address": {"postalCode": "BS1 2LZ"}} for n in suppliers],
+            "awards": [{"id": notice + "-1", "status": "active", "date": "2025-09-01T00:00:00Z",
+                        "value": {"amount": awarded, "currency": "GBP"},
+                        "documents": [{"documentType": "awardNotice", "url": link}],
+                        "suppliers": [{"id": n, "name": n} for n in suppliers]}],
+        }
+
+    def extract(self, *releases, checks=None):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "cf").mkdir()
+            (Path(d) / "cf" / "page.json").write_text(json.dumps({"releases": list(releases)}),
+                                                      encoding="utf-8")
+            return self.b.extract(d, datetime.date(2026, 12, 23), lambda m: None, checks=checks)
+
+    def test_an_implausible_award_is_not_counted(self):
+        # The case behind the rule: £4,107,287,400 awarded against a £4,072,874 contract value.
+        rows, rep = self.extract(self.release("a", 4107287400, 4072874), self.release("b", 5000, 5000))
+        self.assertEqual([r["value"] for r in rows], [5000])
+        self.assertEqual(len(rep["held"]), 1)
+        self.assertNotIn("Example Radios", rep["held"][0])
+
+    def test_a_placeholder_contract_value_holds_nothing_back(self):
+        # Buyers type £1 as the contract value of real awards, such as a £40m weapons contract.
+        rows, rep = self.extract(self.release("a", 40000000, 1))
+        self.assertEqual([r["value"] for r in rows], [40000000])
+        self.assertEqual(rep["held"], [])
+
+    def test_smaller_differences_and_smaller_awards_are_counted(self):
+        rows, rep = self.extract(self.release("a", 50000000, 2789777), self.release("b", 667426, 1667))
+        self.assertEqual(sorted(r["value"] for r in rows), [667426, 50000000])
+        self.assertEqual((len(rep["held"]), len(rep["far_above"])), (0, 2))
+
+    def test_a_checked_award_is_counted_at_the_checked_value(self):
+        two = self.release("a", 7213965.38, 1762.24, suppliers=("One Ltd", "Two Ltd"))
+        rows, rep = self.extract(two, checks={("a", 7213965.38): 7213965.38})
+        self.assertAlmostEqual(sum(r["value"] for r in rows), 7213965.38)
+        self.assertEqual((len(rows), len(rep["held"]), len(rep["checked"])), (2, 0, 1))
+        rows, _ = self.extract(two, checks={("a", 7213965.38): 7000000.0})
+        self.assertEqual([r["value"] for r in rows], [3500000, 3500000])
+
+    def test_a_notice_changed_since_its_check_is_held_again(self):
+        rows, rep = self.extract(self.release("a", 9000000000, 4072874), checks={("a", 41072874.0): 41072874.0})
+        self.assertEqual((rows, len(rep["held"])), ([], 1))
+
+    def test_an_earlier_copy_does_not_slip_through(self):
+        # The first copy repeats the wrong value as the contract value, so it looks consistent.
+        rows, rep = self.extract(self.release("a", 4107287400, 4107287400, "2025-09-07"),
+                                 self.release("b", 4107287400, 4072874, "2025-09-08"))
+        self.assertEqual((rows, len(rep["held"])), ([], 1))
+
+    def test_the_checked_list(self):
+        doc = json.loads((ROOT / "award-checks.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(doc), {"last_checked", "note", "checked"})
+        for e in doc["checked"]:
+            self.assertEqual(set(e), {"notice", "awarded", "count", "why"})
+            self.assertRegex(e["notice"], r"^[0-9a-f-]{36}$")
+            self.assertGreaterEqual(e["count"], 0)
+            self.assertTrue(e["why"].strip())
+        self.assertEqual(len(self.b.load_award_checks()), len(doc["checked"]))
+
+
+
 if __name__ == "__main__":
     unittest.main()

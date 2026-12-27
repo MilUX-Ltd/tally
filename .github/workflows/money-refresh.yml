@@ -63,7 +63,7 @@ jobs:
         run: |
           cp money.json "$RUNNER_TEMP/money-previous.json"
           python3 -I scripts/build_money.py build --cache "$RUNNER_TEMP/money-cache" --complete-days --previous "$RUNNER_TEMP/money-previous.json" > "$RUNNER_TEMP/build.log"
-          grep -E "^coverage|^== Supplier size|^wrote" "$RUNNER_TEMP/build.log" >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^coverage|^== Supplier size|^wrote|^== Held back|^held:" "$RUNNER_TEMP/build.log" >> "$GITHUB_STEP_SUMMARY"
       - name: The gate and acceptance tests
         run: |
           python3 .github/scripts/check.py

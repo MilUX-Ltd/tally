@@ -1,0 +1,18 @@
+{
+  "last_checked": "2026-12-27",
+  "note": "Awards at least 100 times their notice's own contract value that a person has checked. scripts/build_money.py leaves such awards out of money.json until they are listed here. 'awarded' is the value on the notice, 'count' the value to use; see docs/money-data.md.",
+  "checked": [
+    {
+      "notice": "f479ed07-6bcd-4117-9a6d-b165bb4d2c27",
+      "awarded": 10568693.37,
+      "count": 10568693.37,
+      "why": "VIX Scale Up Hardware, a call-off from a Crown Commercial Service agreement. The award is priced to the penny; the £10,000 contract value is a round placeholder."
+    },
+    {
+      "notice": "4ddb0efc-4ac6-4207-9e0c-8d499f3fa43a",
+      "awarded": 7213965.38,
+      "count": 7213965.38,
+      "why": "Interim spares for Royal Navy ships: the notice says 11 contracts were awarded. The total is priced to the penny; the £1,762.24 contract value cannot cover 11 contracts."
+    }
+  ]
+}
