@@ -59,6 +59,14 @@ Built on 20 November 2026. Preview build, not yet the full period.
 - Supplier size (UK regions): SME £195.9m over 64 supplier shares, large £3,148.5m over 148, not known £18.8m over 2. Where an award appears on both services, the size from the dropped duplicate is kept; two more sizes are filled from the same supplier's other notices.
 - A rerun with the same cache folder extends the period backwards without fetching again what it already holds.
 
+## Values Find a Tender multiplies
+
+The older defence notices (under Directive 2009/81/EC) let a buyer enter a yearly or monthly value and a number of years or months. The feed publishes the two multiplied together. MOD buyers mostly enter the contract's total in that box, so the published value is several times too high: £188.5m became £12.4bn for one 66-month contract.
+
+The build divides the value back to what the buyer entered. It keeps the multiplied value only when the same award on Contracts Finder is within 25% of it. The build log lists every one.
+
+This was checked on 27 December 2026 against defence notices from 27 weeks of 2025 and 2026. Of the multiplied values with the same contract on Contracts Finder, 14 were totals and 1 was a yearly value. A true yearly or monthly value with no matching Contracts Finder notice is therefore counted too low.
+
 ## Rebuilding
 
 ```

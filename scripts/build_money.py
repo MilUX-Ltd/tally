@@ -697,6 +697,28 @@ def fill_scale(rows):
             r["scale_filled"] = True
 
 
+def entered_value(contract, release):
+    """(amount the buyer entered, number of periods) for a Find a Tender contract.
+
+    The older defence notices (Directive 2009/81/EC) let a buyer enter a yearly or monthly
+    value with a number of years or months. The feed publishes the two multiplied together,
+    and carries the number as a length: 365 days for a year, 30 for a month. MOD buyers mostly
+    enter the contract's total there, so the product is far too high: 66 times, for one.
+    Any other contract gives its amount and 1."""
+    amount = float((contract.get("value") or {}).get("amount") or 0)
+    days = (contract.get("period") or {}).get("durationInDays")
+    basis = ((release.get("tender") or {}).get("legalBasis") or {}).get("id")
+    if basis != "32009L0081" or not isinstance(days, int) or days <= 0:
+        return amount, 1
+    periods = days // 365 if days % 365 == 0 else days // 30 if days % 30 == 0 else 1
+    return round(amount / periods, 2), periods
+
+
+def fits_product(other, product):
+    """True when the same award's value on Contracts Finder is near the multiplied value."""
+    return product > 0 and abs(other / product - 1) <= 0.25
+
+
 def load_releases(cache):
     """Every cached release, newest version per (source, ocid)."""
     best = {}
@@ -773,13 +795,14 @@ def extract(cache, today, log, period_from=START):
     rows = []
     rep = {
         "buyers_in": Counter(), "buyers_near": Counter(), "frameworks": 0, "non_gbp": 0,
-        "non_gbp_currencies": Counter(), "no_value": 0, "out_of_period": 0, "dup_cross": 0,
+        "multiplied": [], "non_gbp_currencies": Counter(), "no_value": 0, "out_of_period": 0, "dup_cross": 0,
         "inactive": 0, "no_supplier": 0, "shared": 0, "releases": Counter(), "before_period": 0,
         "dup_pairs": [],
         "framework_titles": [], "pence_slips": [], "far_above": [], "republished": [],
     }
     releases = load_releases(cache)
     seen_ocids = {}
+    products = {}  # (ocid, award id) -> the multiplied value the feed published
     for source, r in releases:
         rep["releases"][source] += 1
         b = buyer_name(r)
@@ -803,7 +826,10 @@ def extract(cache, today, log, period_from=START):
                 # Find a Tender gives the value and signature date on the contract.
                 amounts = [c.get("value") or {} for c in cs if (c.get("value") or {}).get("amount") is not None]
                 if amounts:
-                    a = dict(a, value={"amount": sum(float(v["amount"]) for v in amounts),
+                    entered = [entered_value(c, r) for c in cs if (c.get("value") or {}).get("amount") is not None]
+                    if any(n > 1 for _, n in entered):
+                        products[(r.get("ocid"), a.get("id"))] = sum(float(v["amount"]) for v in amounts)
+                    a = dict(a, value={"amount": sum(v for v, _ in entered),
                                        "currency": amounts[0].get("currency") or "GBP"})
                 if not a.get("date"):
                     signed = sorted(c.get("dateSigned") for c in cs if c.get("dateSigned"))
@@ -873,6 +899,10 @@ def extract(cache, today, log, period_from=START):
             rep["dup_cross"] += 1
             rep["dup_pairs"].append(f"{row['date']} {row['name'][:40]}: kept {hit[0]} "
                                     f"{gbp(hit[1])}, dropped {row['source']} {gbp(row['value'])}")
+            # A multiplied value is kept only when the other notice bears it out.
+            product = products.get((hit[2]["ocid"], hit[2]["award"]))
+            if product and hit[0] == "fts" and fits_product(row["value"], product):
+                hit[2]["value"] = product
             # Keep the size the dropped notice declared when the kept one gives none.
             if not hit[2].get("scale") and row.get("scale"):
                 hit[2]["scale"] = row["scale"]
@@ -880,6 +910,11 @@ def extract(cache, today, log, period_from=START):
         keyed.setdefault(k1, (row["source"], row["value"], row))
         keyed.setdefault(k2, (row["source"], row["value"], row))
         out.append(row)
+    for row in out:
+        product = products.get((row["ocid"], row["award"]))
+        if product:
+            rep["multiplied"].append(f"{row['date']} {row['name'][:40]}: published {gbp(product)}, "
+                                     f"counted {gbp(row['value'])} {row['url']}")
     return out, rep
 
 
@@ -1168,6 +1203,9 @@ def report(rows, rep, doc, log, args):
     log("\n== Near misses excluded (notices):")
     for b, n in sorted(rep["buyers_near"].items(), key=lambda x: -x[1])[:80]:
         log(f"  {n:6d}  {b}")
+    log(f"\n== Yearly or monthly values the feed multiplied: {len(rep['multiplied'])}")
+    for line in rep["multiplied"]:
+        log("  " + line)
     log("\n== Exclusions: " + json.dumps({k: rep[k] for k in (
         "frameworks", "non_gbp", "no_value", "out_of_period", "dup_cross", "inactive",
         "no_supplier", "shared", "before_period")}) + " currencies " + json.dumps(dict(rep["non_gbp_currencies"])))
