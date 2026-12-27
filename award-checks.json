@@ -19,6 +19,24 @@
       "awarded": 149000000,
       "count": null,
       "why": "Alexander Mann Solutions, MOD Workforce Solutions. Published again four minutes later as d51fd067-ea58-47aa-94b5-28603272efc9, which links back to this notice and gives £1,490,000,000, the contract value on both. Counted once, from the later notice."
+    },
+    {
+      "notice": "8d7c2a1c-1b86-4050-a227-977ed5730b96",
+      "awarded": 400000000,
+      "count": null,
+      "why": "Constellia Public Limited (08664789), printed as \"Cosntellia\". The notice describes a framework contract, whose value is a ceiling, not spend; frameworks are not counted."
+    },
+    {
+      "notice": "6c0251ef-e864-4768-8d03-51434e476360",
+      "awarded": 400000000,
+      "count": null,
+      "why": "Constellia Public Limited (08664789). The same Neutral Vendor for Innovation contract as notice 8d7c2a1c-1b86-4050-a227-977ed5730b96: same company number, value and four-year length. That notice calls it a framework contract."
+    },
+    {
+      "notice": "ed27d503-65d7-4053-9353-9170fbadbf76",
+      "awarded": 400000000,
+      "count": null,
+      "why": "NORBIT Subsea AS, survey equipment for the UK Hydrographic Office. The value is far out of line with the same buyer's earlier contract for the same purpose, £2,500,000 in 2018 (notice d7e54f9a-ff95-49d4-bdc8-a9d60161d855). Left out until the buyer's intended value is known."
     }
   ]
 }
