@@ -122,6 +122,57 @@ class MoneyJson(unittest.TestCase):
         self.assertNotIn("linkedin.com/in/", text.lower())
 
 
+class MultipliedValues(unittest.TestCase):
+    """Find a Tender multiplies a yearly or monthly value by the number of periods, and MOD
+    buyers enter the total there (found 27 December 2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = load_builder()
+
+    def fts(self, amount, days, basis="32009L0081"):
+        return {"ocid": "ocds-h6vhtk-1", "id": "000001-2025", "date": "2025-11-03",
+                "buyer": {"name": "Ministry of Defence"},
+                "tender": {"title": "Asset management", "legalBasis": {"id": basis}},
+                "parties": [{"id": "S1", "name": "Example Ltd"}],
+                "awards": [{"id": "A1", "status": "active", "suppliers": [{"id": "S1"}]}],
+                "contracts": [{"id": "A1", "awardID": "A1", "dateSigned": "2025-09-30",
+                               "value": {"amount": amount, "currency": "GBP"},
+                               "period": {"durationInDays": days} if days else {}}]}
+
+    def cf(self, amount):
+        return {"ocid": "ocds-b5fd17-1", "id": "x", "date": "2025-11-03",
+                "buyer": {"name": "Ministry of Defence"}, "tender": {"title": "Asset management"},
+                "parties": [{"id": "S1", "name": "Example Limited"}],
+                "awards": [{"id": "C1", "status": "active", "date": "2025-09-30",
+                            "value": {"amount": amount, "currency": "GBP"},
+                            "suppliers": [{"id": "S1"}]}]}
+
+    def values(self, **pages):
+        with tempfile.TemporaryDirectory() as d:
+            for folder, release in pages.items():
+                (Path(d) / folder).mkdir()
+                (Path(d) / folder / "p.json").write_text(json.dumps({"releases": [release]}),
+                                                         encoding="utf-8")
+            rows, _ = self.b.extract(d, datetime.date(2026, 12, 23), lambda m: None)
+            return [r["value"] for r in rows]
+
+    def test_the_total_is_restored(self):
+        # The IBM contract: £188,497,635.24 published as 66 months' worth.
+        self.assertEqual(self.values(fts=self.fts(12440843925.84, 1980)), [188497635.24])
+        self.assertEqual(self.values(fts=self.fts(514800000, 2920)), [64350000])
+
+    def test_contracts_finder_can_bear_out_the_multiplied_value(self):
+        self.assertEqual(self.values(fts=self.fts(2500000, 730), cf=self.cf(2750000)), [2500000])
+        self.assertEqual(self.values(fts=self.fts(2500000, 730), cf=self.cf(1300000)), [1250000])
+
+    def test_other_values_are_untouched(self):
+        self.assertEqual(self.values(fts=self.fts(1000, None)), [1000])
+        self.assertEqual(self.values(fts=self.fts(1000, 365)), [1000])
+        self.assertEqual(self.values(fts=self.fts(1000, 100)), [1000])
+        self.assertEqual(self.values(fts=self.fts(1000, 730, basis="32014L0024")), [1000])
+
+
 class Rules(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
