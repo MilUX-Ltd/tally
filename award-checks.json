@@ -37,6 +37,12 @@
       "awarded": 400000000,
       "count": null,
       "why": "NORBIT Subsea AS, survey equipment for the UK Hydrographic Office. The value is far out of line with the same buyer's earlier contract for the same purpose, £2,500,000 in 2018 (notice d7e54f9a-ff95-49d4-bdc8-a9d60161d855). Left out until the buyer's intended value is known."
+    },
+    {
+      "notice": "0a8be01b-a771-46a6-aff9-f6cbce68b69e",
+      "awarded": 2900000000,
+      "count": 1850000000,
+      "why": "Thales UK Limited, Maritime Sensor Enhancement Team, 15 years from January 2024. £2,900,000,000 is the estimate the MOD published in August 2023 (notice 1c20205d-8559-4f00-8dbf-143bd59a770a), before the contract was signed on 11 December 2023. The MOD announced the contract on 2 February 2024 at £1.85 billion (gov.uk, Smarter maintenance for Navy Fleet under £1.85 billion contract). No source explains the difference; the announced value is counted."
     }
   ]
 }
