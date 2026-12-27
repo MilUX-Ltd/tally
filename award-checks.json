@@ -1,12 +1,24 @@
 {
   "last_checked": "2026-12-27",
-  "note": "Awards at least 100 times their notice's own contract value that a person has checked. scripts/build_money.py leaves such awards out of money.json until they are listed here. 'awarded' is the value on the notice, 'count' the value to use; see docs/money-data.md.",
+  "note": "Awards on Contracts Finder that a person has checked. scripts/build_money.py uses 'count' in place of 'awarded', the value on the notice; null leaves the award out. Awards at least 100 times their notice's own contract value are not counted until they are listed here. See docs/money-data.md.",
   "checked": [
     {
       "notice": "f479ed07-6bcd-4117-9a6d-b165bb4d2c27",
       "awarded": 10568693.37,
       "count": 10568693.37,
       "why": "VIX Scale Up Hardware, a call-off from a Crown Commercial Service agreement. The award is priced to the penny; the £10,000 contract value is a round placeholder."
+    },
+    {
+      "notice": "4fde5069-34cb-4191-843b-3db9fc70a2b8",
+      "awarded": 485000000,
+      "count": 48500000,
+      "why": "Global Defense Logistics UK, port agency services for the Royal Navy. The notice's own contract value is £48,500,000, and the MOD's Find a Tender notice for the award (036653-2024), published the same day, gives £48,500,000."
+    },
+    {
+      "notice": "0469eb8d-e477-4c7b-9c00-80aeee2da7ed",
+      "awarded": 149000000,
+      "count": null,
+      "why": "Alexander Mann Solutions, MOD Workforce Solutions. Published again four minutes later as d51fd067-ea58-47aa-94b5-28603272efc9, which links back to this notice and gives £1,490,000,000, the contract value on both. Counted once, from the later notice."
     }
   ]
 }

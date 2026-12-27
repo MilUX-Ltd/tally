@@ -82,10 +82,12 @@ An award far above its notice's own contract value means one of the two is wrong
 To release one, open the notice, decide the right value and add an entry to `award-checks.json`:
 
 - `notice`: the id at the end of the notice link. `awarded`: the awarded value exactly as published.
-- `count`: the value Tally should use. It can differ from `awarded` when the evidence shows what was meant.
+- `count`: the value Tally should use. It can differ from `awarded` when the evidence shows what was meant. `null` leaves the award out, for a notice that repeats another.
 - `why`: the evidence.
 
-If the buyer later changes the awarded value, the entry stops matching and the award is held back again. A contract value under £1,000 is ignored, because buyers type £1 or similar as a placeholder on real contracts. The rule covers Contracts Finder only; Find a Tender notices do not carry the two values in the same way.
+An entry works for any Contracts Finder award, not only one held back, so the same list corrects a smaller slip or a duplicate once someone has found the evidence.
+
+If the buyer later changes the awarded value, the entry stops matching and the notice is treated like any other again. A contract value under £1,000 is ignored, because buyers type £1 or similar as a placeholder on real contracts. The rule covers Contracts Finder only; Find a Tender notices do not carry the two values in the same way.
 
 ## Suppliers that go by another name
 

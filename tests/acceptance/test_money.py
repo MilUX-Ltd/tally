@@ -512,6 +512,18 @@ class HeldBackAwards(unittest.TestCase):
         rows, _ = self.extract(two, checks={("a", 7213965.38): 7000000.0})
         self.assertEqual([r["value"] for r in rows], [3500000, 3500000])
 
+    def test_the_list_corrects_an_award_that_was_not_held(self):
+        # £485m awarded on a £48.5m contract is below the hold-back limit, but known to be wrong.
+        rows, rep = self.extract(self.release("a", 485000000, 48500000), checks={("a", 485000000.0): 48500000.0})
+        self.assertEqual([r["value"] for r in rows], [48500000])
+        self.assertEqual((len(rep["held"]), len(rep["checked"])), (0, 1))
+
+    def test_the_list_can_leave_a_duplicate_out(self):
+        rows, rep = self.extract(self.release("a", 149000000, 1490000000), self.release("b", 1490000000, 1490000000),
+                                 checks={("a", 149000000.0): None})
+        self.assertEqual([r["value"] for r in rows], [1490000000])
+        self.assertEqual((len(rep["held"]), len(rep["checked"])), (0, 1))
+
     def test_a_notice_changed_since_its_check_is_held_again(self):
         rows, rep = self.extract(self.release("a", 9000000000, 4072874), checks={("a", 41072874.0): 41072874.0})
         self.assertEqual((rows, len(rep["held"])), ([], 1))
@@ -528,7 +540,8 @@ class HeldBackAwards(unittest.TestCase):
         for e in doc["checked"]:
             self.assertEqual(set(e), {"notice", "awarded", "count", "why"})
             self.assertRegex(e["notice"], r"^[0-9a-f-]{36}$")
-            self.assertGreaterEqual(e["count"], 0)
+            if e["count"] is not None:
+                self.assertGreaterEqual(e["count"], 0)
             self.assertTrue(e["why"].strip())
         self.assertEqual(len(self.b.load_award_checks()), len(doc["checked"]))
 
