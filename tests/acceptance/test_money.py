@@ -364,5 +364,48 @@ class RefreshPlan(unittest.TestCase):
             b.check_period(old, {"period": {"from": "2026-04-16", "to": "2026-11-13"}})
 
 
+class SupplierNames(unittest.TestCase):
+    """supplier-names.json: legal names credited to the company Tally lists."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = load_builder()
+        cls.entries = json.loads((ROOT / "supplier-names.json").read_text(encoding="utf-8"))["names"]
+        cls.names, cls.by_ch, cls.by_norm = cls.b.load_tally()
+        cls.checked = cls.b.load_supplier_names(cls.names)
+
+    def match(self, name, ch=None):
+        return self.b.match_tally({"name": name, "ch": ch}, self.by_ch, self.by_norm, self.checked)[0]
+
+    def test_every_entry_is_complete_and_unique(self):
+        for e in self.entries:
+            self.assertEqual(set(e), {"name", "companies_house", "tally", "why"})
+            self.assertEqual(self.b.norm_ch(e["companies_house"]), e["companies_house"])
+            self.assertTrue(e["why"].strip())
+        for key in (lambda e: e["companies_house"], lambda e: self.b.norm_name(e["name"])):
+            self.assertEqual(len({key(e) for e in self.entries}), len(self.entries))
+
+    def test_an_entry_never_contradicts_a_company_page(self):
+        for e in self.entries:
+            self.assertIn(self.by_ch.get(e["companies_house"], e["tally"]), {e["tally"]})
+            self.assertIn(self.by_norm.get(self.b.norm_name(e["name"]), e["tally"]), {e["tally"]})
+
+    def test_awards_reach_the_company_tally_lists(self):
+        for name, tally in {
+            "BAE Systems Surface Ships Ltd": "BAE Systems plc",
+            "Leonardo UK LTD": "Leonardo S.p.A.",
+            "Raytheon Systems Limited": "Raytheon UK",
+            "Smiths Detection Watford Limited": "Smiths Detection",
+        }.items():
+            if tally in self.names:
+                self.assertEqual(self.match(name), tally)
+
+    def test_a_different_company_number_is_never_overridden(self):
+        self.assertIsNone(self.match("Leonardo Limited", "01234567"))
+
+    def test_a_delisted_company_is_skipped(self):
+        self.assertEqual(self.b.load_supplier_names(set()), ({}, {}))
+
+
 if __name__ == "__main__":
     unittest.main()

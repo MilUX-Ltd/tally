@@ -36,7 +36,8 @@ Rules (see docs/money-data.md):
 5. Tally match: by Companies House number where the notice gives one (scheme GB-COH),
    else by normalised name (lower case, punctuation stripped, legal and group suffixes
    stripped). Missing a match is preferred to a wrong one: a normalised name that maps to
-   more than one Tally company is not used.
+   more than one Tally company is not used. supplier-names.json adds legal names checked by
+   hand, for a supplier whose notices use a different name from its Tally page.
 6. No personal data. A supplier is named only when it is clearly a registered organisation
    (a Companies House number, a legal-form suffix, or a university or public body).
    Otherwise it counts in totals and is never named.
@@ -61,6 +62,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "money.json"
 TALLY = ROOT / "tally-data.json"
 COMPANIES = ROOT / "Companies"
+SUPPLIER_NAMES = ROOT / "supplier-names.json"
 
 START = datetime.date(2023, 1, 1)
 ATTRIBUTION = "Contains public sector information licensed under the Open Government Licence v3.0."
@@ -992,12 +994,29 @@ def load_tally():
     return names, by_ch, by_norm
 
 
-def match_tally(row, by_ch, by_norm):
+def load_supplier_names(names, path=SUPPLIER_NAMES):
+    """(by_ch, by_name) from the checked list. An entry for a company Tally no longer lists is
+    skipped, so taking a page down never breaks a refresh."""
+    by_ch, by_name = {}, {}
+    for e in json.loads(path.read_text(encoding="utf-8"))["names"]:
+        if e["tally"] in names:
+            by_ch[e["companies_house"]] = e["tally"]
+            by_name[norm_name(e["name"])] = (e["tally"], e["companies_house"])
+    return by_ch, by_name
+
+
+def match_tally(row, by_ch, by_norm, checked=({}, {})):
+    """Tally's own number, then a checked number, then Tally's own name, then a checked name.
+    A checked name is not used when the notice gives a different company number."""
     if row["ch"] and row["ch"] in by_ch:
         return by_ch[row["ch"]], "ch"
+    if row["ch"] and row["ch"] in checked[0]:
+        return checked[0][row["ch"]], "checked"
     n = norm_name(row["name"])
     if len(n) >= 3 and n in by_norm:
         return by_norm[n], "name"
+    if n in checked[1] and row["ch"] in (None, checked[1][n][1]):
+        return checked[1][n][0], "checked"
     return None, None
 
 
@@ -1028,6 +1047,7 @@ def build(args, log):
     rep["coverage"] = {"cf": str(cf_from), "fts": str(fts_from), "from": str(period_from)}
     fill_scale(rows)
     names, by_ch, by_norm = load_tally()
+    checked = load_supplier_names(names)
 
     # Place every supplier share.
     pcs = lookup_postcodes(f, [r["postcode"] for r in rows if r["postcode"]
@@ -1049,7 +1069,7 @@ def build(args, log):
         else:
             r["place"], r["where"], how = "unplaced", None, "none"
         rep["placed_by"][how] += 1
-        r["tally"], r["how"] = match_tally(r, by_ch, by_norm)
+        r["tally"], r["how"] = match_tally(r, by_ch, by_norm, checked)
         r["named"] = nameable(r["name"], r["ch"]) or bool(r["tally"])
         r["year"] = int(r["date"][:4])
 
@@ -1191,7 +1211,8 @@ def report(rows, rep, doc, log, args):
         log(f"\n== Value distribution: median {gbp(q(0.5))}, p90 {gbp(q(0.9))}, p99 {gbp(q(0.99))}, max {gbp(vals[-1])}; zero-value {sum(1 for v in vals if v == 0)}")
     m = [r for r in rows if r["tally"]]
     log(f"\n== Tally matches: {len(m)} award shares, {len({r['tally'] for r in m})} companies "
-        f"(by CH {sum(1 for r in m if r['how'] == 'ch')}, by name {sum(1 for r in m if r['how'] == 'name')})")
+        f"(by CH {sum(1 for r in m if r['how'] == 'ch')}, by name {sum(1 for r in m if r['how'] == 'name')}, "
+        f"by checked name {sum(1 for r in m if r['how'] == 'checked')})")
     seen = set()
     samples = []
     for r in sorted(m, key=lambda x: hashlib.sha256(x["name"].encode()).hexdigest()):
