@@ -13,6 +13,7 @@ import datetime
 import importlib.util
 import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -245,6 +246,75 @@ class SupplierSize(unittest.TestCase):
         ]
         self.b.fill_scale(rows)
         self.assertEqual([r["scale"] for r in rows], [None if i else "sme" for i in range(3)])
+
+
+class AwardValues(unittest.TestCase):
+    """Awards a buyer mistyped or published twice (found 27 December 2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b = load_builder()
+
+    def release(self, notice, published, awarded, contract, title="Licences and support",
+                supplier="Example Labs Ltd", awards=1):
+        return {
+            "ocid": "ocds-b5fd17-" + notice, "id": notice, "date": published,
+            "buyer": {"name": "Ministry of Defence"},
+            "tender": {"title": title, "value": {"amount": contract, "currency": "GBP"},
+                       "procurementMethodDetails": "Call-off from a framework agreement"},
+            "parties": [{"id": "S1", "name": supplier, "address": {"postalCode": "BS1 2LZ"}}],
+            "awards": [{"id": f"{notice}-{i}", "status": "active", "date": "2024-03-28T00:00:00Z",
+                        "value": {"amount": awarded, "currency": "GBP"},
+                        "suppliers": [{"id": "S1", "name": supplier}]} for i in range(awards)],
+        }
+
+    def extract(self, *releases, folder="cf"):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / folder).mkdir()
+            (Path(d) / folder / "page.json").write_text(json.dumps({"releases": list(releases)}),
+                                                        encoding="utf-8")
+            return self.b.extract(d, datetime.date(2026, 12, 23), lambda m: None)
+
+    def test_value_typed_a_hundred_times_too_high(self):
+        # The case behind the rule: a £5,788,245 contract with an award of £578,824,500.
+        rows, rep = self.extract(self.release("a", "2024-05-24", 578824500, 5788245))
+        self.assertEqual([r["value"] for r in rows], [5788245])
+        self.assertEqual(len(rep["pence_slips"]), 1)
+
+    def test_other_differences_are_reported_and_left_alone(self):
+        rows, rep = self.extract(self.release("a", "2024-05-24", 3000000, 150000),
+                                 self.release("b", "2024-05-24", 450000, 240000, title="Survey"))
+        self.assertEqual(sorted(r["value"] for r in rows), [450000, 3000000])
+        self.assertEqual(rep["pence_slips"], [])
+        self.assertEqual(len(rep["far_above"]), 1)
+
+    def test_no_contract_value_changes_nothing(self):
+        for contract in (None, 0):
+            rows, _ = self.extract(self.release("a", "2024-05-24", 5000, contract))
+            self.assertEqual([r["value"] for r in rows], [5000])
+
+    def test_a_republished_notice_counts_once(self):
+        # Withdrawn and republished the next day; the feed carries both, neither marked. The
+        # first repeats the wrong value as the contract value, so only the later one shows it.
+        rows, rep = self.extract(self.release("a", "2024-05-23", 578824500, 578824500),
+                                 self.release("b", "2024-05-24", 578824500, 5788245))
+        self.assertEqual([(r["value"], r["ocid"]) for r in rows], [(5788245, "ocds-b5fd17-b")])
+        self.assertEqual(len(rep["republished"]), 1)
+
+    def test_different_awards_are_all_kept(self):
+        first = self.release("a", "2024-05-23", 1000, 1000)
+        rows, _ = self.extract(first, self.release("b", "2024-05-24", 1000, 1000, title="Spares"),
+                               self.release("c", "2024-05-24", 1001, 1001),
+                               self.release("d", "2024-05-24", 1000, 1000, supplier="Other Ltd"))
+        self.assertEqual(len(rows), 4)
+        # Two awards on one notice are the buyer's own statement of two awards.
+        rows, _ = self.extract(self.release("e", "2024-05-23", 1000, 1000, awards=2))
+        self.assertEqual(len(rows), 2)
+
+    def test_rules_are_for_contracts_finder_only(self):
+        rows, _ = self.extract(self.release("a", "2025-05-23", 1000, 10),
+                               self.release("b", "2025-05-24", 1000, 10), folder="fts")
+        self.assertEqual([r["value"] for r in rows], [1000, 1000])
 
 
 class RefreshPlan(unittest.TestCase):
