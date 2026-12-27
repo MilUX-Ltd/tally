@@ -26,7 +26,9 @@ Rules (see docs/money-data.md):
    left out of totals. Framework agreements and dynamic purchasing systems carry ceilings,
    not spend: their award notices are left out of totals and counted separately. Call-offs
    from a framework or DPS are real spend and are counted. An award shared by several
-   suppliers is split equally between them.
+   suppliers is split equally between them. On Contracts Finder, an award value exactly 100
+   times the notice's own contract value is a slip in typing the pence, and the contract
+   value is counted; an award published again on a later notice counts once.
 4. Place: a UK supplier is placed in one of the 12 Tally regions by its postcode
    (postcodes.io: `region` in England, `country` elsewhere; outcode lookup as a fallback).
    A supplier whose address gives a country other than the UK is overseas, by country.
@@ -719,6 +721,51 @@ def award_date(award, release):
     return None
 
 
+FAR_ABOVE = 10  # an award this many times its notice's contract value is listed in the build log
+
+
+def typed_value(amount, release):
+    """(value to count, how the notice disagrees with itself: "pence", "far above" or None).
+
+    Contracts Finder asks the buyer for the contract value and the awarded value separately.
+    An awarded value exactly 100 times the contract value is the pence typed as pounds. Any
+    other large difference may be real, so it is only reported."""
+    contract = ((release.get("tender") or {}).get("value") or {})
+    if (contract.get("currency") or "GBP").upper() != "GBP" or not contract.get("amount"):
+        return amount, None
+    stated = float(contract["amount"])
+    if stated > 0 and abs(float(amount) - 100 * stated) < 0.5:
+        return stated, "pence"
+    if stated > 0 and float(amount) >= FAR_ABOVE * stated:
+        return amount, "far above"
+    return amount, None
+
+
+def drop_republished(rows, rep):
+    """Contracts Finder only: buyers correct a notice by publishing a new one, and the feed
+    keeps both with nothing to mark the old one, even when it was withdrawn. The same buyer,
+    supplier, award date, title and awarded value on different notices is one award, and the
+    notice published last is kept. Awards on the same notice are never merged."""
+    latest = {}
+
+    def key(r):
+        return (norm_name(r["buyer"]), r["ch"] or norm_name(r["name"]), r["date"],
+                r["title"].lower(), r["typed"])
+
+    for r in rows:
+        if r["source"] == "cf" and r["typed"]:
+            k = key(r)
+            if k not in latest or (r["published"], r["ocid"]) > latest[k]:
+                latest[k] = (r["published"], r["ocid"])
+    out = []
+    for r in rows:
+        if r["source"] == "cf" and r["typed"] and latest[key(r)][1] != r["ocid"]:
+            rep["republished"].append(f"{r['date']} {r['name'][:40]}: {gbp(r['typed'])} {r['title'][:60]}")
+            continue
+        out.append(r)
+    return out
+
+
 def extract(cache, today, log, period_from=START):
     """Return (rows, report). One row per supplier share of a counted award."""
     rows = []
@@ -727,7 +774,7 @@ def extract(cache, today, log, period_from=START):
         "non_gbp_currencies": Counter(), "no_value": 0, "out_of_period": 0, "dup_cross": 0,
         "inactive": 0, "no_supplier": 0, "shared": 0, "releases": Counter(), "before_period": 0,
         "dup_pairs": [],
-        "framework_titles": [],
+        "framework_titles": [], "pence_slips": [], "far_above": [], "republished": [],
     }
     releases = load_releases(cache)
     seen_ocids = {}
@@ -790,14 +837,23 @@ def extract(cache, today, log, period_from=START):
                 continue
             if len(sups) > 1:
                 rep["shared"] += 1
+            typed = float(amount)
+            if source == "cf":
+                amount, slip = typed_value(typed, r)
+                if slip:
+                    rep["pence_slips" if slip == "pence" else "far_above"].append(
+                        f"{d} {sups[0]['name'][:40]}: awarded {gbp(typed)}, contract value "
+                        f"{gbp(r['tender']['value']['amount'])} {notice_url(r, a, source)}")
             share = float(amount) / len(sups)
             for sup in sups:
                 rows.append({
                     "source": source, "ocid": r.get("ocid"), "award": a.get("id"),
                     "date": d.isoformat(), "value": share, "buyer": b,
                     "title": award_title(r, a, cs),
-                    "url": notice_url(r, a, source), **sup,
+                    "url": notice_url(r, a, source), "typed": typed,
+                    "published": r.get("date") or "", **sup,
                 })
+    rows = drop_republished(rows, rep)
     # Cross-source duplicates: same ocid, or same supplier, value and award date.
     keyed = {}
     out = []
@@ -1098,6 +1154,12 @@ def report(rows, rep, doc, log, args):
     log(f"\n== Cross-source duplicates removed: {len(rep['dup_pairs'])}")
     for d in rep["dup_pairs"]:
         log("  " + d)
+    for label, k in (("Awarded value 100 times the contract value; contract value counted", "pence_slips"),
+                     (f"Awarded value {FAR_ABOVE} or more times the contract value; left as published", "far_above"),
+                     ("Published again on a later notice; earlier copy dropped", "republished")):
+        log(f"\n== {label}: {len(rep[k])}")
+        for line in rep[k]:
+            log("  " + line)
     ft = rep["framework_titles"]
     log(f"\n== Framework or DPS awards excluded: {len(ft)}; a sample:")
     for t in sorted(ft, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[:15]:
