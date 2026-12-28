@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-28",
  "checked": {
-  "websites": 2087,
-  "ok": 1863,
-  "gone": 27,
-  "uncertain": 197
+  "websites": 2123,
+  "ok": 1833,
+  "gone": 29,
+  "uncertain": 261
  },
  "dead": [
   {
@@ -60,6 +60,12 @@
    "url": "https://www.iconicrf.com",
    "reason": "no-such-host",
    "since": "2026-11-20"
+  },
+  {
+   "name": "Integrated Training Solutions (Global)",
+   "url": "https://www.i-t-s.org.uk/",
+   "reason": "not-found",
+   "since": "2026-12-21"
   },
   {
    "name": "Marshall Advanced Composites",
@@ -180,11 +186,25 @@
  ],
  "pending": [
   {
-   "name": "Integrated Training Solutions (Global)",
-   "url": "https://www.i-t-s.org.uk/",
+   "name": "Modini Ltd",
+   "url": "https://www.modini.co.uk",
    "result": "dead",
    "reason": "not-found",
-   "since": "2026-12-21"
+   "since": "2026-12-28"
+  },
+  {
+   "name": "PusulaIT Ltd",
+   "url": "http://www.pusulait.com",
+   "result": "dead",
+   "reason": "no-such-host",
+   "since": "2026-12-28"
+  },
+  {
+   "name": "Shadowlink Ltd",
+   "url": "http://www.shadowlink.co.uk",
+   "result": "dead",
+   "reason": "not-found",
+   "since": "2026-12-28"
   }
  ]
 }
