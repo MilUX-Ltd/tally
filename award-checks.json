@@ -1,6 +1,6 @@
 {
-  "last_checked": "2026-12-27",
-  "note": "Awards on Contracts Finder that a person has checked. scripts/build_money.py uses 'count' in place of 'awarded', the value on the notice; null leaves the award out. Awards at least 100 times their notice's own contract value are not counted until they are listed here. See docs/money-data.md.",
+  "last_checked": "2026-12-28",
+  "note": "Awards that a person has checked. scripts/build_money.py uses 'count' in place of 'awarded', the value on the notice; null leaves the award out. Awards at least 100 times their notice's own contract value are not counted until they are listed here. See docs/money-data.md.",
   "checked": [
     {
       "notice": "f479ed07-6bcd-4117-9a6d-b165bb4d2c27",
@@ -43,6 +43,24 @@
       "awarded": 2900000000,
       "count": 1850000000,
       "why": "Thales UK Limited, Maritime Sensor Enhancement Team, 15 years from January 2024. £2,900,000,000 is the estimate the MOD published in August 2023 (notice 1c20205d-8559-4f00-8dbf-143bd59a770a), before the contract was signed on 11 December 2023. The MOD announced the contract on 2 February 2024 at £1.85 billion (gov.uk, Smarter maintenance for Navy Fleet under £1.85 billion contract). No source explains the difference; the announced value is counted."
+    },
+    {
+      "notice": "1e3af18c-9187-4dd4-9294-8b998e99c082",
+      "awarded": 32743660,
+      "count": null,
+      "why": "Demolition of the accommodation units, Building 111, South Northwood. Published again the same day as 0c281298-b578-4bb7-b912-2006b7b099f6 at £327,436.60, 100 times less, and the £32,743,660 version was withdrawn. Counted once, from the later notice."
+    },
+    {
+      "notice": "3318d2ca-a610-418e-a690-85b888802ecf",
+      "awarded": 53494135,
+      "count": null,
+      "why": "LCC Power Limited, trading as Go Power, electricity for MOD sites in Northern Ireland, one year from April 2023. About £53,500,000 for a year is far out of line with the same supply before and after: £7,102,278 for two years from 2020 (notice 13c7f333-73a6-40e9-827e-4a765b3626af), and an estimated £22,000,000 for three years from 2027 (Find a Tender 017985-2026). Left out until the buyer's intended value is known."
+    },
+    {
+      "notice": "010149-2023",
+      "awarded": 53494135,
+      "count": null,
+      "why": "The same award on Find a Tender as Contracts Finder notice 3318d2ca-a610-418e-a690-85b888802ecf, at the same value. Left out for the reason given there."
     }
   ]
 }
