@@ -46,6 +46,7 @@ Rules (see docs/money-data.md):
 import argparse
 import datetime
 import hashlib
+import html
 import http.client
 import json
 import re
@@ -125,12 +126,23 @@ NEAR_RE = re.compile(
 # ---------------------------------------------------------------------------------------
 # Rule 3: framework agreements and dynamic purchasing systems (ceilings, not spend).
 # A notice is a framework or DPS award when the OCDS techniques flags say so, or when its
-# procurement method text names a framework or DPS and is not a call-off from one.
+# procurement method text names a framework or DPS and is not a call-off from one, or when
+# its description says that a framework itself was set up.
 # ---------------------------------------------------------------------------------------
 FRAMEWORK_TEXT = re.compile(r"framework|dynamic purchasing|\bdps\b", re.I)
 CALL_OFF_TEXT = re.compile(
     r"call[- ]?off|mini[- ]?competition|further competition|direct award|"
     r"(under|from|based on|through|via) (a |an |the )?(existing )?(framework|dynamic purchasing|dps)",
+    re.I,
+)
+# "has awarded a 5 year Framework Agreement", "this is a framework contract". The words
+# between may not say the award was made under a framework, as orders from one often do.
+_BETWEEN = (r"(?:\(\d+\)|(?!\b(?:under|via|through|from|using|against|by|within|following|on|existing|"
+            r"placed|call)\b)[^.;:()]){0,60}?")
+FRAMEWORK_SET_UP = re.compile(
+    r"\b(?:award(?:ed|s)?|awarding|award notice for|place|consideration|is|for)\s+(?:a|an|one)\s+"
+    + _BETWEEN + r"\bframework(?:\s+(?:agreement|contract)s?\b|\s+for\b)|"
+    r"\bthe framework agreement has a duration\b|\bextension to the framework agreement\b",
     re.I,
 )
 
@@ -571,8 +583,9 @@ def is_framework(release, award=None):
     """Rule 3. A framework agreement or DPS award notice. A notice that says it is a call-off
     or an award made under a framework or DPS is real spend and is never one. Otherwise it
     is one when the OCDS techniques flags say so (on the tender or a lot), when the
-    procurement method or the tender title names a framework or DPS, or when a single award
-    names three or more suppliers (a shared ceiling, not an order)."""
+    procurement method or the tender title names a framework or DPS, when the description
+    says a framework was set up, or when a single award names three or more suppliers (a
+    shared ceiling, not an order)."""
     t = release.get("tender") or {}
     details = " ".join(str(x or "") for x in (
         t.get("procurementMethodDetails"), t.get("procurementMethodRationale")))
@@ -583,6 +596,8 @@ def is_framework(release, award=None):
             return True
     if FRAMEWORK_TEXT.search(str(t.get("procurementMethodDetails") or "")) or \
             FRAMEWORK_TEXT.search(t.get("title") or ""):
+        return True
+    if FRAMEWORK_SET_UP.search(norm_space(html.unescape(t.get("description") or ""))):
         return True
     if award is not None and len(award.get("suppliers") or []) >= 3:
         return True
@@ -792,7 +807,7 @@ def hold_back(rows, checks, rep):
     out, seen = [], set()
     for r in rows:
         key = ((r["url"] or "").rstrip("/").rsplit("/", 1)[-1], r["typed"])
-        checked = r["source"] == "cf" and key in checks
+        checked = key in checks
         if checked or r["implausible"]:
             count = checks[key] if checked else None
             if (r["ocid"], r["award"]) not in seen:

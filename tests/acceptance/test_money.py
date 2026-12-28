@@ -214,6 +214,36 @@ class Rules(unittest.TestCase):
         self.assertTrue(f({"tender": {"title": "Engineering Services Framework"}}))
         self.assertTrue(f({"tender": {}}, {"suppliers": [{}, {}, {}]}))
 
+    def test_frameworks_named_only_in_the_description(self):
+        def f(text, details="Restricted procedure (above threshold)"):
+            return self.b.is_framework({"tender": {"title": "Repairs", "description": text,
+                                                   "procurementMethodDetails": details}})
+        for text in ("The Authority has awarded a 5 year Framework Agreement to X Limited for repairs",
+                     "has awarded a two (2) year Framework Agreement with options",
+                     "Contract Award Notice for a four-year Framework for the Collection of Waste",
+                     "has awarded a single source\nframework contract to X for track",
+                     "intends to place a seven-year Framework Agreement with X Limited",
+                     "The framework agreement has a duration of 5 years",
+                     "Single Source Extension to the Framework Agreement SFA 0001"):
+            self.assertTrue(f(text), text)
+        for text in ("Competition held via the Global Bulk Fuels Framework Agreement",
+                     "This Contract was awarded through the pre-existing fuel framework agreement",
+                     "placed through the Global Bulk Fuel Services framework is a pre-existing fuel framework.",
+                     "Contract Award Notice for a contract placed on the Network Services 3 Framework (RM6116).",
+                     "a Contract Award notice for a Document System Contract (CCS Framework, G-Cloud 14)",
+                     "awarded a call off contract via the G-Cloud 14 Framework Agreement",
+                     "awarded a contract under a framework agreement"):
+            self.assertFalse(f(text), text)
+        self.assertFalse(f("has awarded a 5 year Framework Agreement", "Call-off from a framework agreement"))
+
+    def test_the_checked_list_covers_find_a_tender(self):
+        row = {"source": "fts", "url": "https://www.find-tender.service.gov.uk/Notice/010149-2023",
+               "typed": 5.0, "stated": 0, "implausible": False, "ocid": "o", "award": "a",
+               "date": "2023-03-16", "value": 5.0, "sharers": 1}
+        rep = {"checked": [], "held": []}
+        self.assertEqual(self.b.hold_back([row], {("010149-2023", 5.0): None}, rep), [])
+        self.assertEqual((len(rep["checked"]), len(rep["held"])), (1, 0))
+
     def test_names(self):
         n = self.b.norm_name
         self.assertEqual(n("BAE Systems (UK) Limited"), n("BAE Systems"))
@@ -539,7 +569,7 @@ class HeldBackAwards(unittest.TestCase):
         self.assertEqual(set(doc), {"last_checked", "note", "checked"})
         for e in doc["checked"]:
             self.assertEqual(set(e), {"notice", "awarded", "count", "why"})
-            self.assertRegex(e["notice"], r"^[0-9a-f-]{36}$")
+            self.assertRegex(e["notice"], r"^([0-9a-f-]{36}|[0-9]{6}-[0-9]{4})$")
             if e["count"] is not None:
                 self.assertGreaterEqual(e["count"], 0)
             self.assertTrue(e["why"].strip())
