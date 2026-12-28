@@ -61,6 +61,24 @@
       "awarded": 53494135,
       "count": null,
       "why": "The same award on Find a Tender as Contracts Finder notice 3318d2ca-a610-418e-a690-85b888802ecf, at the same value. Left out for the reason given there."
+    },
+    {
+      "notice": "bb1d0042-86b4-4e63-a6f0-585e84fbeea3",
+      "awarded": 1100000000,
+      "count": null,
+      "why": "Single Living Accommodation Programmatic Approach, a Framework Alliance Contract shared by five suppliers. Its value is a ceiling, not spend. The notice's procedure reads as a call-off because it was let through another framework. Orders placed under it (709304450) are published as their own notices and counted, such as 55e24a72-dab6-4291-a896-e5b5a7001f03."
+    },
+    {
+      "notice": "000647-2025",
+      "awarded": 18383586.68,
+      "count": null,
+      "why": "The Soldier Systems Framework (705925450). The notice repeats one value for each of 18 suppliers and does not say it is a framework; the Contracts Finder award notice for it, 72b03b0b-5ba5-4acc-aae3-1a60948115dc, does, and gives £18,383,586.68 once for all 18. Frameworks are not counted."
+    },
+    {
+      "notice": "fa97e958-272d-4965-8d8b-786b8c5e6434",
+      "awarded": 50000000,
+      "count": 2789777.2,
+      "why": "CGI, Defence Learning and Management Capability delivery, 8 July 2024 to 31 March 2025. The notice gives a range of £2,789,777.20 to £50,000,000 and repeats the top of it as the award. The lower figure is counted, as £50,000,000 is a round upper limit for under nine months' work."
     }
   ]
 }
