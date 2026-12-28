@@ -392,6 +392,38 @@ class AwardValues(unittest.TestCase):
         rows, _ = self.extract(self.release("e", "2024-05-23", 1000, 1000, awards=2))
         self.assertEqual(len(rows), 2)
 
+    def both_services(self, fts, *cf):
+        """Rows when one notice is on Find a Tender and the others on Contracts Finder.
+        Each is (award date, value, title)."""
+        with tempfile.TemporaryDirectory() as d:
+            for folder, items in (("fts", [fts]), ("cf", cf)):
+                releases = []
+                for i, (day, value, title) in enumerate(items):
+                    r = self.release(f"{folder}{i}", day, value, value, title=title)
+                    r["awards"][0]["date"] = day + "T00:00:00Z"
+                    releases.append(r)
+                (Path(d) / folder).mkdir()
+                (Path(d) / folder / "page.json").write_text(json.dumps({"releases": releases}),
+                                                            encoding="utf-8")
+            return self.b.extract(d, datetime.date(2026, 12, 23), lambda m: None)[0]
+
+    def test_one_contract_dated_differently_on_each_service_counts_once(self):
+        # The case behind the rule: £141,820,283 dated 20 March 2024 on one, 25 March on the other.
+        for fts, cf in (
+            (("2024-03-20", 141820283, "Instrumented Live Training Direct Fire Weapons Effect Simulator"),
+             ("2024-03-25", 141820283, "*FOR TRANSPARENCY PURPOSES ONLY* Instrumented Live Training Direct Fire")),
+            (("2024-10-08", 40980000, "Project JUNO"), ("2024-11-05", 40980000, "707730450 - Project JUNO")),
+        ):
+            rows = self.both_services(fts, cf)
+            self.assertEqual([r["source"] for r in rows], ["fts"])
+
+    def test_separate_contracts_of_the_same_value_are_kept(self):
+        fts = ("2024-11-05", 7000000, "Pyramid TIKAL Stage 4 Support Contract")
+        for cf in (("2025-02-18", 7000000, "Lifejackets, Buoyancy Aids and Flotation Devices"),
+                   ("2025-02-18", 6900000, "Pyramid TIKAL Stage 4 Support Contract"),
+                   ("2025-06-18", 7000000, "Pyramid TIKAL Stage 4 Support Contract")):
+            self.assertEqual(len(self.both_services(fts, cf)), 2, cf)
+
     def test_rules_are_for_contracts_finder_only(self):
         rows, _ = self.extract(self.release("a", "2025-05-23", 1000, 10),
                                self.release("b", "2025-05-24", 1000, 10), folder="fts")
