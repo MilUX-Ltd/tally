@@ -3,6 +3,90 @@
   "note": "Awards that a person has checked. scripts/build_money.py uses 'count' in place of 'awarded', the value on the notice; null leaves the award out. Awards at least 100 times their notice's own contract value are not counted until they are listed here. See docs/money-data.md.",
   "checked": [
     {
+      "notice": "019727-2024",
+      "awarded": 126000000,
+      "count": 1260000,
+      "why": "Civil Aviation Authority International, external technical support for DAOS and MAOS. The notice gives a total of £2.10 million over five years including two option years at £0.42 million each, which leaves £1.26 million for the contract without options. £126,000,000 is that figure typed 100 times too high."
+    },
+    {
+      "notice": "014116-2023",
+      "awarded": 139000000,
+      "count": null,
+      "why": "Saab, Instrumented Live Training D. This notice said the MOD proposed to place the contract. The contract signed in March 2024 is Find a Tender 013665-2024, £141,820,283, which is counted."
+    },
+    {
+      "notice": "010056-2025",
+      "awarded": 80000000,
+      "count": null,
+      "why": "Cubic, Instrumented Live Training Area Weapons Effect Simulator (TSSP/142). This notice said the MOD intended to place the contract and gave a rough cost. The signed contract, TSSP/142, is Find a Tender 013637-2025, £97,045,304.29, which is counted."
+    },
+    {
+      "notice": "023159-2023",
+      "awarded": 350000000,
+      "count": null,
+      "why": "Rheinmetall MAN, 500 Palletised Load System trucks. This notice gave an estimate of £250m to £350m before the award. The award is Contracts Finder notice bfdaea40-fc5c-4e52-b248-0c0b66437123, £234,440,286, which is counted; with VAT that is the £282m the MOD announced."
+    },
+    {
+      "notice": "002660-2024",
+      "awarded": 61000000,
+      "count": null,
+      "why": "Saab, G-AMB radar support (JSENS/00131). £61,000,000 is the value of the whole earlier contract; the 12-month extension the notice proposed was worth £5m to £9m. Support to the same end date, 31 March 2025, was then let as JSENS/00198, Find a Tender 038437-2024, £6,200,000, which is counted."
+    },
+    {
+      "notice": "030304-2025",
+      "awarded": 6200000,
+      "count": null,
+      "why": "Saab, G-AMB radar support April 2025 to March 2029 (JSENS/00194). Replaced four days later by Find a Tender 030913-2025, the same contract at £18,000,000, which is counted."
+    },
+    {
+      "notice": "004918-2024",
+      "awarded": 14000000,
+      "count": null,
+      "why": "Teradyne, support of General Purpose Automatic Test Equipment. Published twice on 14 February 2024 with the same text and value; Find a Tender 004928-2024 is counted."
+    },
+    {
+      "notice": "015518-2024",
+      "awarded": 12578000,
+      "count": null,
+      "why": "Zodiac Milpro, Intercept and Escort Craft (BOATS/0005). Replaced the next day by Find a Tender 015673-2024, which says it contains the correct awarded value and is counted."
+    },
+    {
+      "notice": "034568-2023",
+      "awarded": 6393000,
+      "count": null,
+      "why": "E.ON, gas and electricity for British Army Germany (709897452). The same contract number, date and value as Find a Tender 034833-2023, published two days later, which is counted."
+    },
+    {
+      "notice": "007367-2025",
+      "awarded": 3588000,
+      "count": null,
+      "why": "MEL Aviation, gas cylinder charging trolleys (714085455). Notice of an intended award. The contract as awarded is Find a Tender 022861-2025, £2,496,690.14, which is counted."
+    },
+    {
+      "notice": "017530-2026",
+      "awarded": 3209826.67,
+      "count": null,
+      "why": "Marlborough Communications, VAMP earpieces (ACCOMM/00032). Notice of an intended award. The contract as awarded is Find a Tender 034494-2026, at the same value, which is counted."
+    },
+    {
+      "notice": "029124-2023",
+      "awarded": 3200000,
+      "count": null,
+      "why": "BAE Systems, Ground Based Air Defence BISA support. Notice of an intended award. The contract as awarded is Find a Tender 006642-2024, £3,199,877, which is counted."
+    },
+    {
+      "notice": "057906-2025",
+      "awarded": 1660636.94,
+      "count": null,
+      "why": "Rheinmetall BAE Systems Land, CRARRV brake light kits (715643455). Notice of an intended award. The contract as awarded is Find a Tender 024463-2026, £1,644,334.52, which is counted."
+    },
+    {
+      "notice": "071152-2026",
+      "awarded": 1082000,
+      "count": null,
+      "why": "PricewaterhouseCoopers, strategic consultancy (715878489). Published again the same day as Find a Tender 071235-2026 to correct a date; the later notice is counted."
+    },
+    {
       "notice": "f479ed07-6bcd-4117-9a6d-b165bb4d2c27",
       "awarded": 10568693.37,
       "count": 10568693.37,

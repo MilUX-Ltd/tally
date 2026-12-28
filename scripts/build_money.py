@@ -848,6 +848,32 @@ def drop_republished(rows, rep):
     return out
 
 
+# Words that say nothing about which contract a title names.
+TITLE_NOISE = set("""a an and award awarded can cn contract contracts defence documents finder for
+from in is limited ltd lot mod ministry notice of on only provision purposes service services
+supply support the to transparency uk with""".split())
+TWICE_DAYS = 120
+
+
+def title_words(title):
+    return set(re.findall(r"[a-z0-9]+", html.unescape(title or "").lower())) - TITLE_NOISE
+
+
+def same_contract(a, b):
+    """Two notices, one on each service, for one contract whose award dates differ by more
+    than three days: the values agree within 0.5%, the dates within 120 days, and the titles
+    share a contract number or two other telling words. All three are needed, because one
+    supplier can win separate contracts of the same value."""
+    top = max(a["value"], b["value"])
+    if not top or abs(a["value"] - b["value"]) > top * 0.005:
+        return False
+    days = (datetime.date.fromisoformat(a["date"]) - datetime.date.fromisoformat(b["date"])).days
+    if abs(days) > TWICE_DAYS:
+        return False
+    shared = title_words(a["title"]) & title_words(b["title"])
+    return len(shared) >= 2 or any(len(w) >= 7 and any(c.isdigit() for c in w) for w in shared)
+
+
 def extract(cache, today, log, period_from=START, checks=None):
     """Return (rows, report). One row per supplier share of a counted award."""
     rows = []
@@ -952,7 +978,9 @@ def extract(cache, today, log, period_from=START, checks=None):
     out = []
     # Find a Tender first: for an above-threshold award it is the notice of record. The same
     # supplier within three days of the same award date in both services is one award, even when the two
-    # notices give different values; the Find a Tender value is kept.
+    # notices give different values; the Find a Tender value is kept. Further apart than that,
+    # same_contract decides.
+    fts_by_name = {}
     for row in sorted(rows, key=lambda x: x["source"] != "fts"):
         k1 = ("ocid", row["ocid"], norm_name(row["name"]))
         day = datetime.date.fromisoformat(row["date"])
@@ -960,14 +988,22 @@ def extract(cache, today, log, period_from=START, checks=None):
                 for o in (0, -1, 1, -2, 2, -3, 3)]
         k2 = near[0]
         hit = keyed.get(k1) or next((keyed[k] for k in near if k in keyed), None)
+        if row["source"] == "fts":
+            fts_by_name.setdefault(norm_name(row["name"]), []).append(row)
+        elif not hit or hit[0] == row["source"]:
+            twin = next((x for x in fts_by_name.get(norm_name(row["name"]), ())
+                         if same_contract(x, row)), None)
+            if twin:
+                hit = ("fts", twin["value"], twin)
         if hit and hit[0] != row["source"]:
             rep["dup_cross"] += 1
             rep["dup_pairs"].append(f"{row['date']} {row['name'][:40]}: kept {hit[0]} "
                                     f"{gbp(hit[1])}, dropped {row['source']} {gbp(row['value'])}")
             # A multiplied value is kept only when the other notice bears it out.
             product = products.get((hit[2]["ocid"], hit[2]["award"]))
-            if product and hit[0] == "fts" and fits_product(row["value"], product):
-                hit[2]["value"] = product
+            # Rows hold one supplier's share, and the product is the whole award.
+            if product and hit[0] == "fts" and fits_product(row["value"] * row["sharers"], product):
+                hit[2]["value"] = product / hit[2]["sharers"]
             # Keep the size the dropped notice declared when the kept one gives none.
             if not hit[2].get("scale") and row.get("scale"):
                 hit[2]["scale"] = row["scale"]
