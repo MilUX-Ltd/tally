@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Valent
-website: https://valent-projects.com/
+website: https://www.valent.co.uk/
 linkedin: https://www.linkedin.com/company/valent-projects/
 hq: United Kingdom
 founded: 2019
-sources-verified: 2026-06-30
+sources-verified: 2026-12-28
 location-source: region
 location-note: UK location not published
 country-code: GB
@@ -25,7 +25,7 @@ Valent Projects develops AI-powered tools to detect and respond to online manipu
 ## Products and solutions
 - **Ariadne** - AI platform for proactive detection and response to informational threats used by governments and financial institutions.
 ## Links
-- Website: https://valent-projects.com/
+- Website: https://www.valent.co.uk/
 - LinkedIn: https://www.linkedin.com/company/valent-projects/
 ## Sources
-Public information verified 2026-06-30.
+Public information verified 2026-12-28.

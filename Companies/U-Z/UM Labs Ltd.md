@@ -5,7 +5,7 @@ website: https://www.um-labs.com
 hq: London, United Kingdom
 uk-region: London
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-28
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -31,6 +31,7 @@ UM Labs R&D builds a hardened, policy-by-design operating environment , UNICUS U
 ## Products and solutions
 
 - **UNICUS UOS** - Cloud-native hardened operating system with multi-level protection across network, application, and content layers using AI-driven threat detection.
+- **SNITCH** - Network providing real-time intelligence on current fraud attacks on VoIP and unified communications systems, which UNICUS uses to detect and block potentially fraudulent activity.
 
 ## Frameworks, accreditations and memberships
 
@@ -43,4 +44,4 @@ UM Labs R&D builds a hardened, policy-by-design operating environment , UNICUS U
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-28. ADS Group members directory (snapshot, 2026-05-15).

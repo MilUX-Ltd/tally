@@ -5,7 +5,7 @@ website: https://titan-labs.co.uk
 hq: Aldermaston, United Kingdom
 uk-region: South East
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-28
 lat: 51.38189
 lon: -1.15168
 location-source: town
@@ -25,7 +25,7 @@ tags:
 
 ## What they do
 
-Titan Labs provides cyber security consultancy and managed services to defence and government customers, with security-cleared consultants experienced in SIEM, data security, managed detection and response, forensics, and information assurance. The firm also holds Defence Cyber Certification and delivers security training and certification services.
+Titan Labs provides cyber security consultancy and managed services to defence and government customers, with security-cleared consultants experienced in SIEM, data security, managed detection and response, forensics, and information assurance. The firm also holds Defence Cyber Certification and delivers security training and certification services. Its website now says it helps MSPs and organisations strengthen cyber posture, simplify compliance and build operational resilience, and names TitanInsight, Titan Health and Titan Update as providing ongoing visibility, reporting and practical improvement.
 
 ## Products and solutions
 
@@ -45,4 +45,4 @@ Titan Labs provides cyber security consultancy and managed services to defence a
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-28. ADS Group members directory (snapshot, 2026-05-15).
