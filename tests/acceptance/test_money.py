@@ -166,6 +166,20 @@ class MultipliedValues(unittest.TestCase):
         self.assertEqual(self.values(fts=self.fts(2500000, 730), cf=self.cf(2750000)), [2500000])
         self.assertEqual(self.values(fts=self.fts(2500000, 730), cf=self.cf(1300000)), [1250000])
 
+    def test_an_award_shared_by_two_suppliers_is_compared_as_a_whole(self):
+        def shared(release):
+            pair = [{"id": "A", "name": "Alpha Ltd"}, {"id": "B", "name": "Bravo Ltd"}]
+            release["parties"] = pair
+            release["awards"][0]["suppliers"] = [{"id": p["id"]} for p in pair]
+            return release
+
+        def total(contracts_finder):
+            return sum(self.values(fts=shared(self.fts(2500000, 730)), cf=shared(self.cf(contracts_finder))))
+
+        self.assertEqual(total(2500000), 2500000)
+        # Twice the published total does not bear it out, although each supplier's share equals it.
+        self.assertEqual(total(5000000), 1250000)
+
     def test_other_values_are_untouched(self):
         self.assertEqual(self.values(fts=self.fts(1000, None)), [1000])
         self.assertEqual(self.values(fts=self.fts(1000, 365)), [1000])

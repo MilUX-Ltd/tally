@@ -1001,8 +1001,9 @@ def extract(cache, today, log, period_from=START, checks=None):
                                     f"{gbp(hit[1])}, dropped {row['source']} {gbp(row['value'])}")
             # A multiplied value is kept only when the other notice bears it out.
             product = products.get((hit[2]["ocid"], hit[2]["award"]))
-            if product and hit[0] == "fts" and fits_product(row["value"], product):
-                hit[2]["value"] = product
+            # Rows hold one supplier's share, and the product is the whole award.
+            if product and hit[0] == "fts" and fits_product(row["value"] * row["sharers"], product):
+                hit[2]["value"] = product / hit[2]["sharers"]
             # Keep the size the dropped notice declared when the kept one gives none.
             if not hit[2].get("scale") and row.get("scale"):
                 hit[2]["scale"] = row["scale"]
