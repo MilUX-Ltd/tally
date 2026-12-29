@@ -12,6 +12,13 @@
    "link": "https://www.yeovil.ac.uk/adults/skills-bootcamps/"
   },
   {
+   "audience": "members",
+   "cluster": "SWRDSC",
+   "date": "2027-01-12",
+   "text": "Members' event: join the cluster for details",
+   "link": "https://southwestrdsc.co.uk/"
+  },
+  {
    "audience": "public",
    "cluster": "GLRDSC",
    "date": "2027-01-14",
@@ -27,6 +34,23 @@
    "date": "2027-01-19",
    "text": "Members' event: join the cluster for details",
    "link": "https://www.westmidsrdsc.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-01-19",
+   "time": "19 to 21 January",
+   "where": "Farnborough International",
+   "title": "International Armoured Vehicles 2027",
+   "summary": "Three-day conference and exhibition for the armoured vehicle community.",
+   "link": "https://www.defenceiq.com/events-internationalarmouredvehicles"
+  },
+  {
+   "audience": "members",
+   "cluster": "EMRDSC",
+   "date": "2027-01-21",
+   "text": "Members' event: join the cluster for details",
+   "link": "https://emrdsc.co.uk/"
   },
   {
    "audience": "public",
@@ -87,6 +111,36 @@
   },
   {
    "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-02-09",
+   "time": "9 and 10 February",
+   "where": "NEC Birmingham",
+   "title": "SDSC-UK 2027",
+   "summary": "Specialist Defence and Security Convention. The West Midlands and East Midlands clusters are planning a joint presence.",
+   "link": "https://www.sdsc-uk.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-02-23",
+   "time": null,
+   "where": "QEII Centre, London",
+   "title": "National Manufacturing Conference 2027",
+   "summary": "Make UK conference on growth, skills, energy and trade for manufacturers, with a dinner in the evening.",
+   "link": "https://www.makeuk.org/national-manufacturing-conference"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-02-23",
+   "time": "23 to 25 February",
+   "where": "Novotel London West",
+   "title": "International Military Helicopter 2027",
+   "summary": "Three-day conference on rotary and uncrewed aviation.",
+   "link": "https://www.defenceiq.com/events-militaryhelicopter"
+  },
+  {
+   "audience": "public",
    "cluster": "NERDSC",
    "date": "2027-02-24",
    "time": "24 and 25 February",
@@ -114,6 +168,16 @@
    "title": "Access to finance in the defence and security sector",
    "summary": "Save the date. Venue and details to follow.",
    "link": "https://obcrdsc.co.uk/events/"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-03-03",
+   "time": "3 and 4 March",
+   "where": "London and online",
+   "title": "Chatham House Security and Defence Conference 2027",
+   "summary": "Policymakers, defence leaders and industry on international security and defence investment. Attend in London or online.",
+   "link": "https://www.chathamhouse.org/events/all/conference/security-and-defence-conference-2027"
   },
   {
    "audience": "members",
@@ -174,6 +238,16 @@
   },
   {
    "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-03-23",
+   "time": "23 and 24 March",
+   "where": "IET, Savoy Place, London",
+   "title": "Battlespace Advantage Symposium 2027",
+   "summary": "UK Defence, NATO allies, industry and academia on operating an integrated force.",
+   "link": "https://airspacepower.com/conference/battlespace-advantage-symposium-2027/"
+  },
+  {
+   "audience": "public",
    "cluster": "GLRDSC",
    "date": "2027-04-22",
    "time": null,
@@ -221,6 +295,16 @@
    "title": "RAF Waddington industry day",
    "summary": "Annual industry day at the station. Booking details to follow.",
    "link": "https://www.greaterlincolnshirerdsc.com/events"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-07-10",
+   "time": "10 to 17 July",
+   "where": "Birmingham",
+   "title": "Invictus Games Birmingham 2027",
+   "summary": "International games for wounded, injured and sick service personnel and veterans. Local firms can get involved through the Champions Programme.",
+   "link": "https://www.invictusgames2027.org/"
   },
   {
    "audience": "public",
