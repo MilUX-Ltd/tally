@@ -1,170 +1,32 @@
 {
- "as_of": "2026-11-25",
+ "as_of": "2026-12-29",
  "events": [
   {
    "audience": "public",
-   "cluster": "EMRDSC",
-   "date": "2026-11-25",
-   "time": "12:00",
-   "where": "Online",
-   "title": "Inside BAE Systems: programmes, priorities and opportunities",
-   "summary": "Free webinar for SMEs from Make UK Defence and BAE Systems on selected business areas and programmes. Open to non-members; more are planned through 2027.",
-   "link": "https://www.baesystems.com/en-uk/suppliers/responsible-supply-chain/support-and-resources-for-UK-smes"
-  },
-  {
-   "audience": "public",
-   "cluster": "ERDSC",
-   "date": "2026-11-25",
+   "cluster": "SWRDSC",
+   "date": "2027-01-04",
    "time": null,
-   "where": null,
-   "title": "Mentoring support for innovation grant applications",
-   "summary": "Session on how mentoring can help businesses develop ideas, strengthen grant applications and approach funding with more confidence.",
-   "link": "https://lnkd.in/eic7r-Ru"
-  },
-  {
-   "audience": "public",
-   "cluster": "GLRDSC",
-   "date": "2026-11-25",
-   "time": "09:30–12:30",
-   "where": "Scunthorpe",
-   "title": "Cyber resilience workshop for North Lincolnshire businesses",
-   "summary": "Free interactive workshop from the Cyber Resilience Centre for the North East, using realistic scenarios on cyber threats and business continuity. No technical knowledge needed.",
-   "link": "https://lnkd.in/eVuVsyhD"
-  },
-  {
-   "audience": "members",
-   "cluster": "LRDSC",
-   "date": "2026-11-25",
-   "text": "Members' event: join the cluster for details",
-   "link": "https://londonrdsc.co.uk/"
-  },
-  {
-   "audience": "public",
-   "cluster": "NERDSC",
-   "date": "2026-11-25",
-   "time": "6pm to 9pm",
-   "where": "Newcastle Airport area",
-   "title": "CC1 Network evening for Armed Forces Covenant signatories",
-   "summary": "Free networking for Covenant signatories, defence firms and employers who support serving personnel, veterans, reservists and families. Booking essential.",
-   "link": "https://lnkd.in/ekMM4kHg"
-  },
-  {
-   "audience": "members",
-   "cluster": "SCRDSC",
-   "date": "2026-11-26",
-   "text": "Members' event: join the cluster for details",
-   "link": "https://www.southcentralrdsc.co.uk/"
-  },
-  {
-   "audience": "public",
-   "cluster": "WRDSC",
-   "date": "2026-11-26",
-   "time": "Afternoon",
-   "where": "Bristol City Hall",
-   "title": "South West Investment Summit",
-   "summary": "Tech South West summit for founders and investors, including those raising in defence or dual-use. Pitch slots by expression of interest.",
-   "link": "https://lnkd.in/emYQi2fU"
-  },
-  {
-   "audience": "public",
-   "cluster": "LRDSC",
-   "date": "2026-11-30",
-   "time": "12:00–13:00",
-   "where": "Online",
-   "title": "Immersive Tech Network winter showcase",
-   "summary": "Innovate UK Business Connect webinar with updates from regional immersive tech hubs, success stories and support on offer.",
-   "link": "https://lnkd.in/ewfVjzi7"
-  },
-  {
-   "audience": "public",
-   "cluster": "NWRDSC",
-   "date": "2026-11-30",
-   "time": "14:30–16:00",
-   "where": "Online",
-   "title": "PoliceAI and techUK: working with policing on AI",
-   "summary": "Free online session on PoliceAI priorities and how technology firms can support responsible AI adoption in policing.",
-   "link": "https://lnkd.in/eSSJezms"
-  },
-  {
-   "audience": "public",
-   "cluster": "GLRDSC",
-   "date": "2026-12-01",
-   "time": null,
-   "where": "Retford",
-   "title": "Fusion Industry School: two-day crash course for businesses",
-   "summary": "A course for business leaders on fusion energy, its market and where firms might fit in the future fusion supply chain. Runs 1 to 2 December.",
-   "link": "https://ow.ly/eqho5101otK"
-  },
-  {
-   "audience": "public",
-   "cluster": "WMRDSC",
-   "date": "2026-12-01",
-   "time": "9am to 12pm",
-   "where": "London AI Hub",
-   "title": "Beyond the Prompt: AI in 2027",
-   "summary": "A morning on AI and AI safety run with SuperSeed and Plug and Play, with a talk from the AI Security Institute and start-up pitches. For corporates, investors and start-ups.",
-   "link": "https://luma.com/mrvtux6l"
+   "where": "iAero, Yeovil",
+   "title": "Skills Bootcamp in drone use for Somerset businesses",
+   "summary": "Ten-week course from Yeovil College and Iprosurv with the GVC and A2 CofC drone qualifications. Open to people living or working in Somerset.",
+   "link": "https://www.yeovil.ac.uk/adults/skills-bootcamps/"
   },
   {
    "audience": "members",
    "cluster": "SWRDSC",
-   "date": "2026-12-02",
+   "date": "2027-01-12",
    "text": "Members' event: join the cluster for details",
    "link": "https://southwestrdsc.co.uk/"
   },
   {
    "audience": "public",
-   "cluster": "ERDSC",
-   "date": "2026-12-03",
+   "cluster": "GLRDSC",
+   "date": "2027-01-14",
    "time": null,
-   "where": "The EpiCentre, Haverhill",
-   "title": "Next-Level Innovation: Accelerating Your Business in the East of England",
-   "summary": "Free session where Suffolk firms hear from local support partners about cluster networks, finance and growth advice. Light breakfast provided.",
-   "link": "https://luma.com/ex87cht9"
-  },
-  {
-   "audience": "public",
-   "cluster": "OBCRDSC",
-   "date": "2026-12-03",
-   "time": "10:00–16:00",
-   "where": "STEAM Museum, Swindon",
-   "title": "Uncrewed Systems Network: funding, investment and export",
-   "summary": "Keynotes, panels and a Meet the Investor session on funding and exporting uncrewed systems. Tickets are now closed.",
-   "link": "https://sdoassociates.com/funding-investment-uncrewed-systems-network/"
-  },
-  {
-   "audience": "public",
-   "cluster": "SWRDSC",
-   "date": "2026-12-03",
-   "time": "18:00–00:00",
-   "where": "the Compound Studio, 80 Water Street, Birmingham B3 1HL",
-   "title": "ConeX Connects Live Christmas social",
-   "summary": "End-of-year showcase and networking for manufacturers and engineering SMEs. Venue details go to registered attendees.",
-   "link": "https://www.eventbrite.co.uk/e/conex-connects-live-christmas-social-2026-tickets-2002840489820"
-  },
-  {
-   "audience": "public",
-   "cluster": "ERDSC",
-   "date": "2026-12-07",
-   "time": "09:30–16:00",
    "where": "Online",
-   "title": "Horizon Europe Cluster 6 opportunities 2027 webinar",
-   "summary": "Innovate UK Business Connect runs through 2027 Horizon Europe calls in food, bioeconomy, natural resources and environment.",
-   "link": "https://ow.ly/JbAZ5107FJ0"
-  },
-  {
-   "audience": "members",
-   "cluster": "WRDSC",
-   "date": "2026-12-08",
-   "text": "Members' event: join the cluster for details",
-   "link": "https://www.wrdsc.co.uk/"
-  },
-  {
-   "audience": "members",
-   "cluster": "ERDSC",
-   "date": "2026-12-10",
-   "text": "Members' event: join the cluster for details",
-   "link": "https://www.eastrdsc.co.uk/"
+   "title": "Make UK Defence webinar: can your business deliver its next stage of growth?",
+   "summary": "A Fit for Defence webinar run with Goldratt UK. Make UK Defence also lists member networking on 20 January and a supply chain event on 10 February.",
+   "link": "https://members.makeuk.org/events"
   },
   {
    "audience": "members",
@@ -175,13 +37,224 @@
   },
   {
    "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-01-19",
+   "time": "19 to 21 January",
+   "where": "Farnborough International",
+   "title": "International Armoured Vehicles 2027",
+   "summary": "Three-day conference and exhibition for the armoured vehicle community.",
+   "link": "https://www.defenceiq.com/events-internationalarmouredvehicles"
+  },
+  {
+   "audience": "members",
+   "cluster": "EMRDSC",
+   "date": "2027-01-21",
+   "text": "Members' event: join the cluster for details",
+   "link": "https://emrdsc.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-01-21",
+   "time": "Morning",
+   "where": "Lincoln Bishop University",
+   "title": "Winning defence business: procurement, readiness and growth for UK SMEs",
+   "summary": "Breakfast meeting with speakers from Boeing, the Government Commercial Agency and AMRC North West, including a new defence readiness assessment tool.",
+   "link": "https://www.tickettailor.com/events/greaterlincolnshireregionaldefencesecuritycluster/2567498"
+  },
+  {
+   "audience": "members",
+   "cluster": "SCRDSC",
+   "date": "2027-01-21",
+   "text": "Members' event: join the cluster for details",
+   "link": "https://www.southcentralrdsc.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "OBCRDSC",
+   "date": "2027-01-28",
+   "time": "10:00",
+   "where": "Harwell Science and Innovation Campus",
+   "title": "Resist Labs workshop: future drone developments",
+   "summary": "A presentation and workshop at Harwell Campus giving guidance on where drone technology is heading.",
+   "link": "https://obcrdsc.co.uk/events/"
+  },
+  {
+   "audience": "public",
+   "cluster": "SWRDSC",
+   "date": "2027-02-02",
+   "time": "2 to 3 February",
+   "where": "ICC Belfast",
+   "title": "Advanced Technology and Manufacturing Summit, Belfast",
+   "summary": "Two days on aerospace, space and maritime supply chains: a conference, then pre-booked business meetings.",
+   "link": "https://atmsbelfast.com/"
+  },
+  {
+   "audience": "public",
    "cluster": "GLRDSC",
    "date": "2027-02-09",
    "time": "10:00 to 16:00",
    "where": "Birmingham",
    "title": "Technology SME Meet the Buyer Forum",
    "summary": "Government Commercial Agency forum where technology SMEs meet public sector buyers and hear about upcoming requirements. SMEs only.",
-   "link": "https://lnkd.in/eHbNyXS5"
+   "link": "https://www.eventbrite.co.uk/e/gca-technology-sme-meet-the-buyer-forum-birmingham-smes-only-tickets-2003509045488?aff=erelpanelorg"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-02-09",
+   "time": "09:00 to 12:30",
+   "where": "Northumberland",
+   "title": "Get Into Defence (Northumberland)",
+   "summary": "Free workshop for SMEs new to defence: procurement routes, bid writing, cyber standards and local contacts.",
+   "link": "https://nerdsc.co.uk/events-article/get-into-defence-northumberland"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-02-09",
+   "time": "9 and 10 February",
+   "where": "NEC Birmingham",
+   "title": "SDSC-UK 2027",
+   "summary": "Specialist Defence and Security Convention. The West Midlands and East Midlands clusters are planning a joint presence.",
+   "link": "https://www.sdsc-uk.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-02-23",
+   "time": null,
+   "where": "QEII Centre, London",
+   "title": "National Manufacturing Conference 2027",
+   "summary": "Make UK conference on growth, skills, energy and trade for manufacturers, with a dinner in the evening.",
+   "link": "https://www.makeuk.org/national-manufacturing-conference"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-02-23",
+   "time": "23 to 25 February",
+   "where": "Novotel London West",
+   "title": "International Military Helicopter 2027",
+   "summary": "Three-day conference on rotary and uncrewed aviation.",
+   "link": "https://www.defenceiq.com/events-militaryhelicopter"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-02-24",
+   "time": "24 and 25 February",
+   "where": "ExCeL London",
+   "title": "Space-Comm Expo Europe 2027",
+   "summary": "Two-day space industry exhibition and conference with a defence and national security theatre.",
+   "link": "https://www.space-comm.com/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-02-25",
+   "time": null,
+   "where": "Grantham",
+   "title": "Building cyber resilience across the supply chain",
+   "summary": "Run by the cluster with Make UK Defence. Booking details to follow.",
+   "link": "https://www.greaterlincolnshirerdsc.com/events"
+  },
+  {
+   "audience": "public",
+   "cluster": "OBCRDSC",
+   "date": "2027-03-03",
+   "time": "09:30",
+   "where": null,
+   "title": "Access to finance in the defence and security sector",
+   "summary": "Save the date. Venue and details to follow.",
+   "link": "https://obcrdsc.co.uk/events/"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-03-03",
+   "time": "3 and 4 March",
+   "where": "London and online",
+   "title": "Chatham House Security and Defence Conference 2027",
+   "summary": "Policymakers, defence leaders and industry on international security and defence investment. Attend in London or online.",
+   "link": "https://www.chathamhouse.org/events/all/conference/security-and-defence-conference-2027"
+  },
+  {
+   "audience": "members",
+   "cluster": "NERDSC",
+   "date": "2027-03-04",
+   "text": "Members' event: join the cluster for details",
+   "link": "https://nerdsc.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-03-10",
+   "time": "10 and 11 March",
+   "where": "P&J Live, Aberdeen",
+   "title": "Subsea Expo 2027",
+   "summary": "Global Underwater Hub's exhibition and conference for the subsea industry.",
+   "link": "https://www.subseaexpo.com/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-03-11",
+   "time": null,
+   "where": "Lincoln",
+   "title": "CTP employment fair",
+   "summary": "Career Transition Partnership employment fair, listed by the cluster.",
+   "link": "https://www.greaterlincolnshirerdsc.com/events"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-03-11",
+   "time": "10am to 5pm",
+   "where": "Liverpool",
+   "title": "Smart Shipping Technology Showcase",
+   "summary": "Innovate UK Business Connect links smart shipping technology developers with ports, vessel owners and the wider maritime supply chain.",
+   "link": "https://web-eur.cvent.com/event/32eba1fe-19af-48d0-9ed2-8e8cce78e49a/summary"
+  },
+  {
+   "audience": "public",
+   "cluster": "SCRDSC",
+   "date": "2027-03-16",
+   "time": "16 to 18 March, 9am to 4.30pm",
+   "where": "Farnborough International Exhibition & Conference Centre",
+   "title": "Security & Policing 2027",
+   "summary": "The Home Office's official security event, run with ADS Group. A closed event: every visitor and exhibitor needs Home Office approval.",
+   "link": "https://www.securityandpolicing.co.uk/visit/apply-to-attend/"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-03-23",
+   "time": "23 and 24 March",
+   "where": "Farnborough International",
+   "title": "DPRTE Expo 2027",
+   "summary": "Defence procurement and supply chain exhibition supported by the Ministry of Defence.",
+   "link": "https://www.dprte.co.uk/expo/"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-03-23",
+   "time": "23 and 24 March",
+   "where": "IET, Savoy Place, London",
+   "title": "Battlespace Advantage Symposium 2027",
+   "summary": "UK Defence, NATO allies, industry and academia on operating an integrated force.",
+   "link": "https://airspacepower.com/conference/battlespace-advantage-symposium-2027/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-04-22",
+   "time": null,
+   "where": "Lincoln",
+   "title": "Annual defence dinner",
+   "summary": "The cluster's annual dinner. Booking details to follow.",
+   "link": "https://www.greaterlincolnshirerdsc.com/events"
   },
   {
    "audience": "public",
@@ -191,7 +264,57 @@
    "where": "Central London",
    "title": "DAIC Connect 2027: the Defence AI Centre summit",
    "summary": "The Defence AI Centre's annual summit for defence, government, industry and allies working on AI and autonomy returns for its fourth year.",
-   "link": "https://lnkd.in/dE3nvkpW"
+   "link": "https://www.chiefdisruptor.com/daic-connect-2027"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-06-09",
+   "time": "9 and 10 June",
+   "where": "NEC Birmingham",
+   "title": "Smart Manufacturing Week 2027",
+   "summary": "Free two-day show on advanced manufacturing, automation and industrial AI.",
+   "link": "https://www.smartmanufacturingweek.com/"
+  },
+  {
+   "audience": "public",
+   "cluster": "NERDSC",
+   "date": "2027-06-09",
+   "time": "9 and 10 June",
+   "where": "NEC Birmingham",
+   "title": "Subcon 2027",
+   "summary": "Free sourcing event for subcontract manufacturing, where suppliers meet buyers.",
+   "link": "https://www.subconshow.co.uk/"
+  },
+  {
+   "audience": "public",
+   "cluster": "GLRDSC",
+   "date": "2027-07-01",
+   "time": null,
+   "where": "RAF Waddington",
+   "title": "RAF Waddington industry day",
+   "summary": "Annual industry day at the station. Booking details to follow.",
+   "link": "https://www.greaterlincolnshirerdsc.com/events"
+  },
+  {
+   "audience": "public",
+   "cluster": "WMRDSC",
+   "date": "2027-07-10",
+   "time": "10 to 17 July",
+   "where": "Birmingham",
+   "title": "Invictus Games Birmingham 2027",
+   "summary": "International games for wounded, injured and sick service personnel and veterans. Local firms can get involved through the Champions Programme.",
+   "link": "https://www.invictusgames2027.org/"
+  },
+  {
+   "audience": "public",
+   "cluster": "OBCRDSC",
+   "date": "2027-09-07",
+   "time": "7 to 10 September",
+   "where": "ExCeL London",
+   "title": "DSEI UK 2027",
+   "summary": "Four-day international defence and security trade exhibition.",
+   "link": "https://www.dsei.co.uk/"
   }
  ]
 }
