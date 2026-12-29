@@ -6,7 +6,7 @@ hq: Basingstoke, United Kingdom
 uk-region: South East
 country-code: GB
 size: medium
-sources-verified: 2026-12-19
+sources-verified: 2026-12-29
 lat: 51.26775
 lon: -1.08834
 location-source: town
@@ -36,6 +36,7 @@ Techpoint employs over 200 engineers and designers delivering electronics design
 
 - **Electronic component manufacture** - circuit boards, flexible circuits, box builds, cabling, wire harnesses and connectors.
 - **Electronic systems** - complete electronic system manufacturing from prototype to high volume.
+- **Frequency control components** - its website describes it as a global supplier of frequency control products, alongside electronic manufacturing and supply chain solutions.
 
 ## Frameworks, accreditations and memberships
 
@@ -48,4 +49,4 @@ Techpoint employs over 200 engineers and designers delivering electronics design
 
 ## Sources
 
-Public information verified 2026-12-19. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-29. ADS Group members directory (snapshot, 2026-05-15).
