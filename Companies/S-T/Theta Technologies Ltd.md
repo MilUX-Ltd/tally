@@ -5,7 +5,7 @@ website: https://www.thetaNDT.com
 hq: Exeter, United Kingdom
 uk-region: South West
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-30
 lat: 50.72258
 lon: -3.5326
 location-source: town
@@ -26,7 +26,7 @@ tags:
 
 ## What they do
 
-Theta Technologies develops and supplies non-destructive test equipment and testing services using nonlinear acoustic methods to detect subsurface cracks and closed defects that conventional NDT often misses. Its systems are designed for safety-critical component manufacturing where material type, surface finish or geometry limits the effectiveness of standard techniques.
+Theta Technologies develops and supplies non-destructive test equipment and testing services using nonlinear acoustic methods to detect subsurface cracks and closed defects that conventional NDT often misses. Its systems are designed for safety-critical component manufacturing where material type, surface finish or geometry limits the effectiveness of standard techniques. Its website now presents the company as an NDT specialist for additive manufacturing, with patented nonlinear resonance NDT technology for complex 3D-printed metals produced at scale.
 
 ## Products and solutions
 
@@ -43,4 +43,4 @@ Theta Technologies develops and supplies non-destructive test equipment and test
 
 ## Sources
 
-Public information verified 2026-06-30. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-30. ADS Group members directory (snapshot, 2026-05-15).
