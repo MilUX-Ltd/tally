@@ -5,7 +5,7 @@ website: https://www.vindo.technology
 hq: Stone, United Kingdom
 uk-region: West Midlands
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2026-12-31
 lat: 52.90141
 lon: -2.14516
 location-source: town
@@ -21,11 +21,11 @@ tags:
 
 # VinDo Technology Ltd
 
-> Veteran-owned technology integrator serving defence, national security, and the wider public sector.
+> Veteran-owned go-to-market function for defence and security technology companies entering the UK and European public-sector market.
 
 ## What they do
 
-VinDo Technology partners with innovative technology firms to supply tools and solutions to defence and national security end users. The company works with government agencies and the national security community to identify and deploy relevant technology capabilities.
+VinDo Technology is the go-to-market function for defence and security technology companies entering the UK and European public-sector market. The company works with government agencies and the national security community to identify and deploy relevant technology capabilities.
 
 ## Frameworks, accreditations and memberships
 
@@ -37,4 +37,4 @@ VinDo Technology partners with innovative technology firms to supply tools and s
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-31. ADS Group members directory (snapshot, 2026-05-15).

@@ -5,7 +5,7 @@ website: https://www.vilution.co.uk
 hq: Swindon, United Kingdom
 uk-region: South West
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2026-12-31
 lat: 51.56153
 lon: -1.78546
 location-source: town
@@ -34,6 +34,7 @@ Vilution is the Kestrel TSCM Master Distributor for the UK and EMEA region, and 
 - **Kestrel TSCM equipment distribution** - UK/EMEA distributor for Kestrel-branded TSCM detection systems.
 - **Countermeasure training kits** - structured resources for developing TSCM team capability and consistency.
 - **Establishment security reviews** - advisory and audit services for physical and electronic security posture.
+- **Event security management** - security management for events, covering guest and staff safety, crowd control and risk management.
 
 ## Frameworks, accreditations and memberships
 
@@ -46,4 +47,4 @@ Vilution is the Kestrel TSCM Master Distributor for the UK and EMEA region, and 
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-31. ADS Group members directory (snapshot, 2026-05-15).
