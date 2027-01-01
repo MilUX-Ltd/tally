@@ -5,7 +5,7 @@ website: https://www.weytec.com
 hq: London, United Kingdom
 uk-region: London
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2027-01-01
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -22,7 +22,7 @@ tags:
 
 # Wey Technology Ltd
 
-> KVM-over-IP and integrated workplace solutions specialist for command and control rooms across defence, aviation, public safety and utilities.
+> KVM-over-IP and integrated workplace solutions specialist for command and control rooms across defence, aviation, public safety and utilities, and for trading floors.
 
 ## What they do
 
@@ -43,4 +43,4 @@ WEYTEC provides KVM-over-IP systems that switch and distribute any information s
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-01. ADS Group members directory (snapshot, 2026-05-15).
