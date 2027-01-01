@@ -2,7 +2,7 @@
 type: organisation
 name: Warner McCall Ltd
 website: https://www.warnermccall.co.uk
-sources-verified: 2026-07-01
+sources-verified: 2027-01-01
 companies-house: "07099238"
 postcode: SN15 4RE
 lat: 51.50527
@@ -21,7 +21,7 @@ tags:
 
 # Warner McCall Ltd
 
-> Defence specialist consultancy focused on strategy, C2, targeting, and digital transformation for public sector clients.
+> Management consultancy focused on strategy, C2, targeting, and digital transformation for defence, government and commercial clients.
 
 ## What they do
 
@@ -37,4 +37,4 @@ Warner McCall supports public sector organisations operating in complex, regulat
 
 ## Sources
 
-Public information verified 2026-07-01.
+Public information verified 2027-01-01.
