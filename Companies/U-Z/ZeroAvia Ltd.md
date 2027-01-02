@@ -5,7 +5,7 @@ website: https://zeroavia.com
 hq: Cranfield, United Kingdom
 uk-region: South West
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2027-01-02
 location-source: region
 location-note: UK location not published
 tags:
@@ -29,6 +29,7 @@ ZeroAvia develops hydrogen-electric propulsion systems for fixed-wing aircraft, 
 
 ## Products and solutions
 
+- **ZA200 Power Generation** - 200kW fuel cell power generation system.
 - **ZA600** - hydrogen-electric powertrain for 9-19 seat regional aircraft.
 - **ZA2000** - hydrogen-electric powertrain for 40-80 seat regional aircraft.
 
@@ -42,4 +43,4 @@ ZeroAvia develops hydrogen-electric propulsion systems for fixed-wing aircraft, 
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-02. ADS Group members directory (snapshot, 2026-05-15).

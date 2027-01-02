@@ -5,7 +5,7 @@ website: https://www.zelim.com
 hq: Edinburgh, United Kingdom
 uk-region: Scotland
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2027-01-02
 lat: 55.95334
 lon: -3.18911
 location-source: town
@@ -32,6 +32,8 @@ Zelim develops the ZOE (ZELIM Optical Enhancement) software platform, an intelli
 ## Products and solutions
 
 - **ZOE (ZELIM Optical Enhancement)** - AI-powered maritime detection, classification and tracking system for vessels, people and other targets; designed to augment or replace traditional surveillance methods.
+- **Swift** - Man-overboard recovery system designed to retrieve casualties from the water quickly and safely.
+- **Guardian II** - Unmanned fast rescue vessel built to operate where human access is limited or unsafe.
 
 ## Frameworks, accreditations and memberships
 
@@ -43,4 +45,4 @@ Zelim develops the ZOE (ZELIM Optical Enhancement) software platform, an intelli
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-02. ADS Group members directory (snapshot, 2026-05-15).

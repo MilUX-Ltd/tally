@@ -1,13 +1,13 @@
 ---
 type: organisation
 name: A2i
-website: https://www.a2i.network
+website: https://allied.adaptive.industries/
 linkedin: https://www.linkedin.com/company/a2i-allied-adaptive-industries
 hq: London, United Kingdom
 uk-region: London
 country-code: GB
 size: micro
-sources-verified: 2026-07-03
+sources-verified: 2027-01-02
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -39,9 +39,9 @@ A2i (Allied Adaptive Industries) is a defence technology company that sources te
 
 ## Links
 
-- Website: https://www.a2i.network
+- Website: https://allied.adaptive.industries/
 - LinkedIn: https://www.linkedin.com/company/a2i-allied-adaptive-industries
 
 ## Sources
 
-Public information verified 2026-06-29. Sources: a2i.network; Sifted (article on Allied Adaptive Industries); LinkedIn company page.
+Public information verified 2027-01-02. Sources: a2i.network; Sifted (article on Allied Adaptive Industries); LinkedIn company page.

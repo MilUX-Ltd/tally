@@ -9,7 +9,7 @@ uk-region: Scotland
 country-code: GB
 founded: 2002
 size: small
-sources-verified: 2026-07-03
+sources-verified: 2027-01-02
 postcode: EH54 8SH
 lat: 55.89617
 lon: -3.57937
@@ -31,7 +31,7 @@ tags:
 
 ## What they do
 
-ACLAS Technics is an aviation service provider offering repair, overhaul and inspection of flight controls, leading edges and structural components, with work focused on ATR, Boeing and Airbus aircraft and serving airlines, OEMs and lessors. The company is based in Livingston, Scotland, and is a signatory to the UK Armed Forces Covenant.
+ACLAS Technics is an aviation service provider offering repair, overhaul and inspection of flight controls, leading edges and structural components, with work focused on ATR, Boeing and Airbus aircraft and serving airlines, OEMs and lessors. The company is based in Livingston, Scotland, and is a signatory to the UK Armed Forces Covenant. ACLAS Technics describes itself as a C&L Aviation Group company.
 
 ## Products and solutions
 
@@ -54,4 +54,4 @@ ACLAS Technics is an aviation service provider offering repair, overhaul and ins
 
 ## Sources
 
-Public information verified 2026-06-29. Company website, LinkedIn company page, ADS members directory, Companies House (SC229729), GOV.UK Armed Forces Covenant.
+Public information verified 2027-01-02. Company website, LinkedIn company page, ADS members directory, Companies House (SC229729), GOV.UK Armed Forces Covenant.
