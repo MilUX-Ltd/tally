@@ -2,12 +2,12 @@
 type: organisation
 name: Zero Plus Ltd
 website: https://www.zero-plus.co.uk
-hq: Birmingham, United Kingdom
-uk-region: West Midlands
+hq: London, United Kingdom
+uk-region: London
 country-code: GB
-sources-verified: 2026-07-01
-lat: 52.47928
-lon: -1.90294
+sources-verified: 2027-01-02
+lat: 51.50741
+lon: -0.12772
 location-source: town
 tags:
   - defence
@@ -38,4 +38,4 @@ Zero Plus advises government and corporate clients on implementing the Zero Trus
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-02. ADS Group members directory (snapshot, 2026-05-15).

@@ -3,13 +3,13 @@ type: organisation
 name: ABD Solutions
 website: https://www.abdsolutions.com/
 linkedin: https://uk.linkedin.com/company/abdsolutions
-hq: United Kingdom
+hq: Bradford on Avon, United Kingdom
 uk-region: South West
 country-code: GB
 size: small
-sources-verified: 2026-07-03
+sources-verified: 2027-01-02
 location-source: region
-location-note: UK location not published
+location-note: placed by region; the company's website gives an address in Bradford on Avon
 tags:
   - defence
   - autonomy
@@ -51,4 +51,4 @@ ABD Solutions is a subsidiary of UK-listed AB Dynamics plc, formed to apply the 
 
 ## Sources
 
-Public information verified 2026-06-29. Company website (abdsolutions.com, including the Defence and About pages), ADS Group member listing, AB Dynamics group information, SDBR News and International Mining coverage of Indigo Drive. ABD Solutions used Indigo Drive to automate a Wolfhound Tactical Support Vehicle in collaboration with NP Aerospace, an engineering authority for the UK MOD protected mobility fleet.
+Public information verified 2027-01-02. Company website (abdsolutions.com, including the Defence and About pages), ADS Group member listing, AB Dynamics group information, SDBR News and International Mining coverage of Indigo Drive. ABD Solutions used Indigo Drive to automate a Wolfhound Tactical Support Vehicle in collaboration with NP Aerospace, an engineering authority for the UK MOD protected mobility fleet.

@@ -1,7 +1,7 @@
 ---
 type: organisation
 name: ANSYS UK Limited
-website: https://www.ansys.com
+website: https://ansys.synopsys.com/
 linkedin: https://www.linkedin.com/company/ansys-inc
 companies-house: 03917515
 hq: Canonsburg, United States
@@ -9,7 +9,7 @@ uk-region: Yorkshire and The Humber
 country-code: GB
 founded: 1970
 size: large
-sources-verified: 2026-07-03
+sources-verified: 2027-01-02
 postcode: S1 2JE
 lat: 53.37936
 lon: -1.46933
@@ -52,9 +52,9 @@ Ansys develops engineering simulation software that predicts how product designs
 
 ## Links
 
-- Website: https://www.ansys.com
+- Website: https://ansys.synopsys.com/
 - LinkedIn: https://www.linkedin.com/company/ansys-inc
 
 ## Sources
 
-Public information verified 2026-06-29. Sources used: Ansys website including its defence industry page, ADS members directory, Companies House (03917515), Synopsys acquisition press release. UK entity of Ansys Inc (Canonsburg, USA), now owned by Synopsys; LinkedIn line is the global Ansys company page.
+Public information verified 2027-01-02. Sources used: Ansys website including its defence industry page, ADS members directory, Companies House (03917515), Synopsys acquisition press release. UK entity of Ansys Inc (Canonsburg, USA), now owned by Synopsys; LinkedIn line is the global Ansys company page.

@@ -5,7 +5,7 @@ website: https://www.xcelo.co.uk
 hq: Somerset, United Kingdom
 uk-region: South West
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2027-01-02
 lat: 51.16175
 lon: -3.07539
 location-source: town
@@ -23,7 +23,7 @@ tags:
 
 ## What they do
 
-Xcelo supports the rapid delivery of defence and security capabilities in the UK and Europe, acting as an acceleration partner for organisations developing or fielding new systems and solutions. The company operates as a management consultancy with a specific focus on the defence and security sector.
+Xcelo supports the rapid delivery of defence and security capabilities in the UK and Europe, acting as an acceleration partner for organisations developing or fielding new systems and solutions. The company says it is not a consultancy, and that it embeds alongside client teams to deliver against measurable outcomes.
 
 ## Frameworks, accreditations and memberships
 
@@ -35,4 +35,4 @@ Xcelo supports the rapid delivery of defence and security capabilities in the UK
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-02. ADS Group members directory (snapshot, 2026-05-15).
