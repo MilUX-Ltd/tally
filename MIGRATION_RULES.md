@@ -2,7 +2,8 @@
 
 ## Curation filter
 INCLUDE: genuine defence product, capability, or service. Foreign HQs ok — set owned-foreign.
-SKIP: recruiters, law firms, accountants, generic management consultants, generic IT resellers, media/PR, events, trade bodies, universities, councils, pure investors, individuals, dissolved companies.
+SKIP: recruiters, law firms, accountants, generic management consultants, generic IT resellers, media/PR, events, trade bodies, councils, pure investors, individuals, dissolved companies.
+UNIVERSITIES AND COLLEGES: include only when a public page shows defence work, such as defence research, a defence partnership or defence training. Tag `type-academia`. Skip those with no public evidence of it.
 SET ASIDE: large general IT/consulting firms where defence relevance is unclear (e.g. Fujitsu, IBM, Oracle, Google DeepMind, Experian, Big Four, Cognizant, Deloitte).
 
 ## Check the suppression list first
