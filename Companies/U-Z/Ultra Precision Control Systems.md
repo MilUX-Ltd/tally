@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: Ultra Precision Control Systems
-website: https://www.ultra-pcs.com/
+website: https://www.eaton.com/us/en-us/markets/aerospace/precision-control-systems.html
 hq: Cheltenham, Gloucestershire
 uk-region: South West
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-30
 location-source: region
 location-note: UK location not published
 tags:
@@ -25,6 +25,6 @@ Ultra Precision Control Systems delivers engineering solutions to safety and mis
 ## Frameworks, accreditations and memberships
 - **Memberships:** ADS Group
 ## Links
-- Website: https://www.ultra-pcs.com/
+- Website: https://www.eaton.com/us/en-us/markets/aerospace/precision-control-systems.html
 ## Sources
-Public information verified 2026-06-30.
+Public information verified 2026-12-30.

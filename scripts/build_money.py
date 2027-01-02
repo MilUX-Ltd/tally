@@ -26,7 +26,9 @@ Rules (see docs/money-data.md):
    left out of totals. Framework agreements and dynamic purchasing systems carry ceilings,
    not spend: their award notices are left out of totals and counted separately. Call-offs
    from a framework or DPS are real spend and are counted. An award shared by several
-   suppliers is split equally between them.
+   suppliers is split equally between them. On Contracts Finder, an award value exactly 100
+   times the notice's own contract value is a slip in typing the pence, and the contract
+   value is counted; an award published again on a later notice counts once.
 4. Place: a UK supplier is placed in one of the 12 Tally regions by its postcode
    (postcodes.io: `region` in England, `country` elsewhere; outcode lookup as a fallback).
    A supplier whose address gives a country other than the UK is overseas, by country.
@@ -34,7 +36,8 @@ Rules (see docs/money-data.md):
 5. Tally match: by Companies House number where the notice gives one (scheme GB-COH),
    else by normalised name (lower case, punctuation stripped, legal and group suffixes
    stripped). Missing a match is preferred to a wrong one: a normalised name that maps to
-   more than one Tally company is not used.
+   more than one Tally company is not used. supplier-names.json adds legal names checked by
+   hand, for a supplier whose notices use a different name from its Tally page.
 6. No personal data. A supplier is named only when it is clearly a registered organisation
    (a Companies House number, a legal-form suffix, or a university or public body).
    Otherwise it counts in totals and is never named.
@@ -43,6 +46,7 @@ Rules (see docs/money-data.md):
 import argparse
 import datetime
 import hashlib
+import html
 import http.client
 import json
 import re
@@ -59,6 +63,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "money.json"
 TALLY = ROOT / "tally-data.json"
 COMPANIES = ROOT / "Companies"
+SUPPLIER_NAMES = ROOT / "supplier-names.json"
+AWARD_CHECKS = ROOT / "award-checks.json"
 
 START = datetime.date(2023, 1, 1)
 ATTRIBUTION = "Contains public sector information licensed under the Open Government Licence v3.0."
@@ -120,12 +126,23 @@ NEAR_RE = re.compile(
 # ---------------------------------------------------------------------------------------
 # Rule 3: framework agreements and dynamic purchasing systems (ceilings, not spend).
 # A notice is a framework or DPS award when the OCDS techniques flags say so, or when its
-# procurement method text names a framework or DPS and is not a call-off from one.
+# procurement method text names a framework or DPS and is not a call-off from one, or when
+# its description says that a framework itself was set up.
 # ---------------------------------------------------------------------------------------
 FRAMEWORK_TEXT = re.compile(r"framework|dynamic purchasing|\bdps\b", re.I)
 CALL_OFF_TEXT = re.compile(
     r"call[- ]?off|mini[- ]?competition|further competition|direct award|"
     r"(under|from|based on|through|via) (a |an |the )?(existing )?(framework|dynamic purchasing|dps)",
+    re.I,
+)
+# "has awarded a 5 year Framework Agreement", "this is a framework contract". The words
+# between may not say the award was made under a framework, as orders from one often do.
+_BETWEEN = (r"(?:\(\d+\)|(?!\b(?:under|via|through|from|using|against|by|within|following|on|existing|"
+            r"placed|call)\b)[^.;:()]){0,60}?")
+FRAMEWORK_SET_UP = re.compile(
+    r"\b(?:award(?:ed|s)?|awarding|award notice for|place|consideration|is|for)\s+(?:a|an|one)\s+"
+    + _BETWEEN + r"\bframework(?:\s+(?:agreement|contract)s?\b|\s+for\b)|"
+    r"\bthe framework agreement has a duration\b|\bextension to the framework agreement\b",
     re.I,
 )
 
@@ -566,8 +583,9 @@ def is_framework(release, award=None):
     """Rule 3. A framework agreement or DPS award notice. A notice that says it is a call-off
     or an award made under a framework or DPS is real spend and is never one. Otherwise it
     is one when the OCDS techniques flags say so (on the tender or a lot), when the
-    procurement method or the tender title names a framework or DPS, or when a single award
-    names three or more suppliers (a shared ceiling, not an order)."""
+    procurement method or the tender title names a framework or DPS, when the description
+    says a framework was set up, or when a single award names three or more suppliers (a
+    shared ceiling, not an order)."""
     t = release.get("tender") or {}
     details = " ".join(str(x or "") for x in (
         t.get("procurementMethodDetails"), t.get("procurementMethodRationale")))
@@ -578,6 +596,8 @@ def is_framework(release, award=None):
             return True
     if FRAMEWORK_TEXT.search(str(t.get("procurementMethodDetails") or "")) or \
             FRAMEWORK_TEXT.search(t.get("title") or ""):
+        return True
+    if FRAMEWORK_SET_UP.search(norm_space(html.unescape(t.get("description") or ""))):
         return True
     if award is not None and len(award.get("suppliers") or []) >= 3:
         return True
@@ -693,6 +713,28 @@ def fill_scale(rows):
             r["scale_filled"] = True
 
 
+def entered_value(contract, release):
+    """(amount the buyer entered, number of periods) for a Find a Tender contract.
+
+    The older defence notices (Directive 2009/81/EC) let a buyer enter a yearly or monthly
+    value with a number of years or months. The feed publishes the two multiplied together,
+    and carries the number as a length: 365 days for a year, 30 for a month. MOD buyers mostly
+    enter the contract's total there, so the product is far too high: 66 times, for one.
+    Any other contract gives its amount and 1."""
+    amount = float((contract.get("value") or {}).get("amount") or 0)
+    days = (contract.get("period") or {}).get("durationInDays")
+    basis = ((release.get("tender") or {}).get("legalBasis") or {}).get("id")
+    if basis != "32009L0081" or not isinstance(days, int) or days <= 0:
+        return amount, 1
+    periods = days // 365 if days % 365 == 0 else days // 30 if days % 30 == 0 else 1
+    return round(amount / periods, 2), periods
+
+
+def fits_product(other, product):
+    """True when the same award's value on Contracts Finder is near the multiplied value."""
+    return product > 0 and abs(other / product - 1) <= 0.25
+
+
 def load_releases(cache):
     """Every cached release, newest version per (source, ocid)."""
     best = {}
@@ -719,18 +761,133 @@ def award_date(award, release):
     return None
 
 
-def extract(cache, today, log, period_from=START):
+FAR_ABOVE = 10  # an award this many times its notice's contract value is listed in the build log
+# An award this many times its contract value is not counted until a person has checked it.
+HOLD_ABOVE = 100
+HOLD_AWARD = 1_000_000  # smaller awards cannot distort a total, so they are only listed
+HOLD_CONTRACT = 1_000  # buyers type £1 and the like as a placeholder, which says nothing
+
+
+def typed_value(amount, release):
+    """(value to count, how the notice disagrees with itself: "pence", "far above" or None).
+
+    Contracts Finder asks the buyer for the contract value and the awarded value separately.
+    An awarded value exactly 100 times the contract value is the pence typed as pounds. Any
+    other large difference may be real, so it is only reported."""
+    contract = ((release.get("tender") or {}).get("value") or {})
+    if (contract.get("currency") or "GBP").upper() != "GBP" or not contract.get("amount"):
+        return amount, None
+    stated = float(contract["amount"])
+    if stated > 0 and abs(float(amount) - 100 * stated) < 0.5:
+        return stated, "pence"
+    if stated > 0 and float(amount) >= FAR_ABOVE * stated:
+        return amount, "far above"
+    return amount, None
+
+
+def implausible(amount, release):
+    """True when an award is so far above its notice's own contract value that one of the two
+    must be wrong, and nothing on the notice says which."""
+    contract = ((release.get("tender") or {}).get("value") or {})
+    if (contract.get("currency") or "GBP").upper() != "GBP":
+        return False
+    stated = float(contract.get("amount") or 0)
+    return stated >= HOLD_CONTRACT and amount >= HOLD_AWARD and amount >= HOLD_ABOVE * stated
+
+
+def load_award_checks(path=AWARD_CHECKS):
+    """{(notice id, awarded value as published): value to count, or None to leave it out} from
+    the checked list. A notice the buyer has since changed no longer matches its entry."""
+    return {(e["notice"], float(e["awarded"])): None if e["count"] is None else float(e["count"])
+            for e in json.loads(path.read_text(encoding="utf-8"))["checked"]}
+
+
+def hold_back(rows, checks, rep):
+    """Apply the checked list, and leave out implausible awards nobody has checked."""
+    out, seen = [], set()
+    for r in rows:
+        key = ((r["url"] or "").rstrip("/").rsplit("/", 1)[-1], r["typed"])
+        checked = key in checks
+        if checked or r["implausible"]:
+            count = checks[key] if checked else None
+            if (r["ocid"], r["award"]) not in seen:
+                seen.add((r["ocid"], r["award"]))
+                # No supplier name: these lines are shown on the public refresh run.
+                rep["checked" if checked else "held"].append(
+                    f"{r['date']} awarded {gbp(r['typed'])}, contract value {gbp(r['stated'])}"
+                    + (f", counted {gbp(count or 0)}" if checked else "") + f" {r['url']}")
+            if count is None:
+                continue
+            r["value"] = count / r["sharers"]
+        out.append(r)
+    return out
+
+
+def drop_republished(rows, rep):
+    """Contracts Finder only: buyers correct a notice by publishing a new one, and the feed
+    keeps both with nothing to mark the old one, even when it was withdrawn. The same buyer,
+    supplier, award date, title and awarded value on different notices is one award, and the
+    notice published last is kept. Awards on the same notice are never merged."""
+    latest = {}
+
+    def key(r):
+        return (norm_name(r["buyer"]), r["ch"] or norm_name(r["name"]), r["date"],
+                r["title"].lower(), r["typed"])
+
+    for r in rows:
+        if r["source"] == "cf" and r["typed"]:
+            k = key(r)
+            if k not in latest or (r["published"], r["ocid"]) > latest[k]:
+                latest[k] = (r["published"], r["ocid"])
+    out = []
+    for r in rows:
+        if r["source"] == "cf" and r["typed"] and latest[key(r)][1] != r["ocid"]:
+            rep["republished"].append(f"{r['date']} {r['name'][:40]}: {gbp(r['typed'])} {r['title'][:60]}")
+            continue
+        out.append(r)
+    return out
+
+
+# Words that say nothing about which contract a title names.
+TITLE_NOISE = set("""a an and award awarded can cn contract contracts defence documents finder for
+from in is limited ltd lot mod ministry notice of on only provision purposes service services
+supply support the to transparency uk with""".split())
+TWICE_DAYS = 120
+
+
+def title_words(title):
+    return set(re.findall(r"[a-z0-9]+", html.unescape(title or "").lower())) - TITLE_NOISE
+
+
+def same_contract(a, b):
+    """Two notices, one on each service, for one contract whose award dates differ by more
+    than three days: the values agree within 0.5%, the dates within 120 days, and the titles
+    share a contract number or two other telling words. All three are needed, because one
+    supplier can win separate contracts of the same value."""
+    top = max(a["value"], b["value"])
+    if not top or abs(a["value"] - b["value"]) > top * 0.005:
+        return False
+    days = (datetime.date.fromisoformat(a["date"]) - datetime.date.fromisoformat(b["date"])).days
+    if abs(days) > TWICE_DAYS:
+        return False
+    shared = title_words(a["title"]) & title_words(b["title"])
+    return len(shared) >= 2 or any(len(w) >= 7 and any(c.isdigit() for c in w) for w in shared)
+
+
+def extract(cache, today, log, period_from=START, checks=None):
     """Return (rows, report). One row per supplier share of a counted award."""
     rows = []
     rep = {
         "buyers_in": Counter(), "buyers_near": Counter(), "frameworks": 0, "non_gbp": 0,
-        "non_gbp_currencies": Counter(), "no_value": 0, "out_of_period": 0, "dup_cross": 0,
+        "multiplied": [], "non_gbp_currencies": Counter(), "no_value": 0, "out_of_period": 0, "dup_cross": 0,
         "inactive": 0, "no_supplier": 0, "shared": 0, "releases": Counter(), "before_period": 0,
         "dup_pairs": [],
-        "framework_titles": [],
+        "framework_titles": [], "pence_slips": [], "far_above": [], "republished": [],
+        "held": [], "checked": [],
     }
     releases = load_releases(cache)
     seen_ocids = {}
+    products = {}  # (ocid, award id) -> the multiplied value the feed published
     for source, r in releases:
         rep["releases"][source] += 1
         b = buyer_name(r)
@@ -754,7 +911,10 @@ def extract(cache, today, log, period_from=START):
                 # Find a Tender gives the value and signature date on the contract.
                 amounts = [c.get("value") or {} for c in cs if (c.get("value") or {}).get("amount") is not None]
                 if amounts:
-                    a = dict(a, value={"amount": sum(float(v["amount"]) for v in amounts),
+                    entered = [entered_value(c, r) for c in cs if (c.get("value") or {}).get("amount") is not None]
+                    if any(n > 1 for _, n in entered):
+                        products[(r.get("ocid"), a.get("id"))] = sum(float(v["amount"]) for v in amounts)
+                    a = dict(a, value={"amount": sum(v for v, _ in entered),
                                        "currency": amounts[0].get("currency") or "GBP"})
                 if not a.get("date"):
                     signed = sorted(c.get("dateSigned") for c in cs if c.get("dateSigned"))
@@ -790,20 +950,37 @@ def extract(cache, today, log, period_from=START):
                 continue
             if len(sups) > 1:
                 rep["shared"] += 1
+            typed = float(amount)
+            odd = False
+            if source == "cf":
+                amount, slip = typed_value(typed, r)
+                odd = slip == "far above" and implausible(typed, r)
+                if slip and not odd:
+                    rep["pence_slips" if slip == "pence" else "far_above"].append(
+                        f"{d} {sups[0]['name'][:40]}: awarded {gbp(typed)}, contract value "
+                        f"{gbp(r['tender']['value']['amount'])} {notice_url(r, a, source)}")
             share = float(amount) / len(sups)
             for sup in sups:
                 rows.append({
                     "source": source, "ocid": r.get("ocid"), "award": a.get("id"),
                     "date": d.isoformat(), "value": share, "buyer": b,
                     "title": award_title(r, a, cs),
-                    "url": notice_url(r, a, source), **sup,
+                    "url": notice_url(r, a, source), "typed": typed,
+                    "published": r.get("date") or "", "implausible": odd,
+                    "stated": float(((r.get("tender") or {}).get("value") or {}).get("amount") or 0),
+                    "sharers": len(sups), **sup,
                 })
+    # Held back only now: the later of two copies can be the one that shows the error, and it
+    # must first take the earlier copy out.
+    rows = hold_back(drop_republished(rows, rep), checks or {}, rep)
     # Cross-source duplicates: same ocid, or same supplier, value and award date.
     keyed = {}
     out = []
     # Find a Tender first: for an above-threshold award it is the notice of record. The same
     # supplier within three days of the same award date in both services is one award, even when the two
-    # notices give different values; the Find a Tender value is kept.
+    # notices give different values; the Find a Tender value is kept. Further apart than that,
+    # same_contract decides.
+    fts_by_name = {}
     for row in sorted(rows, key=lambda x: x["source"] != "fts"):
         k1 = ("ocid", row["ocid"], norm_name(row["name"]))
         day = datetime.date.fromisoformat(row["date"])
@@ -811,10 +988,22 @@ def extract(cache, today, log, period_from=START):
                 for o in (0, -1, 1, -2, 2, -3, 3)]
         k2 = near[0]
         hit = keyed.get(k1) or next((keyed[k] for k in near if k in keyed), None)
+        if row["source"] == "fts":
+            fts_by_name.setdefault(norm_name(row["name"]), []).append(row)
+        elif not hit or hit[0] == row["source"]:
+            twin = next((x for x in fts_by_name.get(norm_name(row["name"]), ())
+                         if same_contract(x, row)), None)
+            if twin:
+                hit = ("fts", twin["value"], twin)
         if hit and hit[0] != row["source"]:
             rep["dup_cross"] += 1
             rep["dup_pairs"].append(f"{row['date']} {row['name'][:40]}: kept {hit[0]} "
                                     f"{gbp(hit[1])}, dropped {row['source']} {gbp(row['value'])}")
+            # A multiplied value is kept only when the other notice bears it out.
+            product = products.get((hit[2]["ocid"], hit[2]["award"]))
+            # Rows hold one supplier's share, and the product is the whole award.
+            if product and hit[0] == "fts" and fits_product(row["value"] * row["sharers"], product):
+                hit[2]["value"] = product / hit[2]["sharers"]
             # Keep the size the dropped notice declared when the kept one gives none.
             if not hit[2].get("scale") and row.get("scale"):
                 hit[2]["scale"] = row["scale"]
@@ -822,6 +1011,11 @@ def extract(cache, today, log, period_from=START):
         keyed.setdefault(k1, (row["source"], row["value"], row))
         keyed.setdefault(k2, (row["source"], row["value"], row))
         out.append(row)
+    for row in out:
+        product = products.get((row["ocid"], row["award"]))
+        if product:
+            rep["multiplied"].append(f"{row['date']} {row['name'][:40]}: published {gbp(product)}, "
+                                     f"counted {gbp(row['value'])} {row['url']}")
     return out, rep
 
 
@@ -936,12 +1130,29 @@ def load_tally():
     return names, by_ch, by_norm
 
 
-def match_tally(row, by_ch, by_norm):
+def load_supplier_names(names, path=SUPPLIER_NAMES):
+    """(by_ch, by_name) from the checked list. An entry for a company Tally no longer lists is
+    skipped, so taking a page down never breaks a refresh."""
+    by_ch, by_name = {}, {}
+    for e in json.loads(path.read_text(encoding="utf-8"))["names"]:
+        if e["tally"] in names:
+            by_ch[e["companies_house"]] = e["tally"]
+            by_name[norm_name(e["name"])] = (e["tally"], e["companies_house"])
+    return by_ch, by_name
+
+
+def match_tally(row, by_ch, by_norm, checked=({}, {})):
+    """Tally's own number, then a checked number, then Tally's own name, then a checked name.
+    A checked name is not used when the notice gives a different company number."""
     if row["ch"] and row["ch"] in by_ch:
         return by_ch[row["ch"]], "ch"
+    if row["ch"] and row["ch"] in checked[0]:
+        return checked[0][row["ch"]], "checked"
     n = norm_name(row["name"])
     if len(n) >= 3 and n in by_norm:
         return by_norm[n], "name"
+    if n in checked[1] and row["ch"] in (None, checked[1][n][1]):
+        return checked[1][n][0], "checked"
     return None, None
 
 
@@ -968,10 +1179,11 @@ def build(args, log):
         period_from = max(period_from, args.period_from)
     log(f"coverage: Contracts Finder from {cf_from}, Find a Tender from {fts_from} "
         f"(needed from {fts_since}); period from {period_from}")
-    rows, rep = extract(args.cache, today, log, period_from)
+    rows, rep = extract(args.cache, today, log, period_from, load_award_checks())
     rep["coverage"] = {"cf": str(cf_from), "fts": str(fts_from), "from": str(period_from)}
     fill_scale(rows)
     names, by_ch, by_norm = load_tally()
+    checked = load_supplier_names(names)
 
     # Place every supplier share.
     pcs = lookup_postcodes(f, [r["postcode"] for r in rows if r["postcode"]
@@ -993,7 +1205,7 @@ def build(args, log):
         else:
             r["place"], r["where"], how = "unplaced", None, "none"
         rep["placed_by"][how] += 1
-        r["tally"], r["how"] = match_tally(r, by_ch, by_norm)
+        r["tally"], r["how"] = match_tally(r, by_ch, by_norm, checked)
         r["named"] = nameable(r["name"], r["ch"]) or bool(r["tally"])
         r["year"] = int(r["date"][:4])
 
@@ -1092,12 +1304,28 @@ def report(rows, rep, doc, log, args):
     log("\n== Near misses excluded (notices):")
     for b, n in sorted(rep["buyers_near"].items(), key=lambda x: -x[1])[:80]:
         log(f"  {n:6d}  {b}")
+    log(f"\n== Yearly or monthly values the feed multiplied: {len(rep['multiplied'])}")
+    for line in rep["multiplied"]:
+        log("  " + line)
     log("\n== Exclusions: " + json.dumps({k: rep[k] for k in (
         "frameworks", "non_gbp", "no_value", "out_of_period", "dup_cross", "inactive",
         "no_supplier", "shared", "before_period")}) + " currencies " + json.dumps(dict(rep["non_gbp_currencies"])))
     log(f"\n== Cross-source duplicates removed: {len(rep['dup_pairs'])}")
     for d in rep["dup_pairs"]:
         log("  " + d)
+    for label, k in (("Awarded value 100 times the contract value; contract value counted", "pence_slips"),
+                     (f"Awarded value {FAR_ABOVE} or more times the contract value; left as published", "far_above"),
+                     ("Published again on a later notice; earlier copy dropped", "republished")):
+        log(f"\n== {label}: {len(rep[k])}")
+        for line in rep[k]:
+            log("  " + line)
+    # The refresh workflow shows these lines on its summary page.
+    log(f"\n== Held back, not counted until checked (see award-checks.json): {len(rep['held'])}")
+    for line in rep["held"]:
+        log("held: " + line)
+    log(f"\n== Checked by a person (award-checks.json): {len(rep['checked'])}")
+    for line in rep["checked"]:
+        log("  " + line)
     ft = rep["framework_titles"]
     log(f"\n== Framework or DPS awards excluded: {len(ft)}; a sample:")
     for t in sorted(ft, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[:15]:
@@ -1129,7 +1357,8 @@ def report(rows, rep, doc, log, args):
         log(f"\n== Value distribution: median {gbp(q(0.5))}, p90 {gbp(q(0.9))}, p99 {gbp(q(0.99))}, max {gbp(vals[-1])}; zero-value {sum(1 for v in vals if v == 0)}")
     m = [r for r in rows if r["tally"]]
     log(f"\n== Tally matches: {len(m)} award shares, {len({r['tally'] for r in m})} companies "
-        f"(by CH {sum(1 for r in m if r['how'] == 'ch')}, by name {sum(1 for r in m if r['how'] == 'name')})")
+        f"(by CH {sum(1 for r in m if r['how'] == 'ch')}, by name {sum(1 for r in m if r['how'] == 'name')}, "
+        f"by checked name {sum(1 for r in m if r['how'] == 'checked')})")
     seen = set()
     samples = []
     for r in sorted(m, key=lambda x: hashlib.sha256(x["name"].encode()).hexdigest()):

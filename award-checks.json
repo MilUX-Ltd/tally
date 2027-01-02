@@ -1,0 +1,168 @@
+{
+  "last_checked": "2026-12-28",
+  "note": "Awards that a person has checked. scripts/build_money.py uses 'count' in place of 'awarded', the value on the notice; null leaves the award out. Awards at least 100 times their notice's own contract value are not counted until they are listed here. See docs/money-data.md.",
+  "checked": [
+    {
+      "notice": "019727-2024",
+      "awarded": 126000000,
+      "count": 1260000,
+      "why": "Civil Aviation Authority International, external technical support for DAOS and MAOS. The notice gives a total of £2.10 million over five years including two option years at £0.42 million each, which leaves £1.26 million for the contract without options. £126,000,000 is that figure typed 100 times too high."
+    },
+    {
+      "notice": "014116-2023",
+      "awarded": 139000000,
+      "count": null,
+      "why": "Saab, Instrumented Live Training D. This notice said the MOD proposed to place the contract. The contract signed in March 2024 is Find a Tender 013665-2024, £141,820,283, which is counted."
+    },
+    {
+      "notice": "010056-2025",
+      "awarded": 80000000,
+      "count": null,
+      "why": "Cubic, Instrumented Live Training Area Weapons Effect Simulator (TSSP/142). This notice said the MOD intended to place the contract and gave a rough cost. The signed contract, TSSP/142, is Find a Tender 013637-2025, £97,045,304.29, which is counted."
+    },
+    {
+      "notice": "023159-2023",
+      "awarded": 350000000,
+      "count": null,
+      "why": "Rheinmetall MAN, 500 Palletised Load System trucks. This notice gave an estimate of £250m to £350m before the award. The award is Contracts Finder notice bfdaea40-fc5c-4e52-b248-0c0b66437123, £234,440,286, which is counted; with VAT that is the £282m the MOD announced."
+    },
+    {
+      "notice": "002660-2024",
+      "awarded": 61000000,
+      "count": null,
+      "why": "Saab, G-AMB radar support (JSENS/00131). £61,000,000 is the value of the whole earlier contract; the 12-month extension the notice proposed was worth £5m to £9m. Support to the same end date, 31 March 2025, was then let as JSENS/00198, Find a Tender 038437-2024, £6,200,000, which is counted."
+    },
+    {
+      "notice": "030304-2025",
+      "awarded": 6200000,
+      "count": null,
+      "why": "Saab, G-AMB radar support April 2025 to March 2029 (JSENS/00194). Replaced four days later by Find a Tender 030913-2025, the same contract at £18,000,000, which is counted."
+    },
+    {
+      "notice": "004918-2024",
+      "awarded": 14000000,
+      "count": null,
+      "why": "Teradyne, support of General Purpose Automatic Test Equipment. Published twice on 14 February 2024 with the same text and value; Find a Tender 004928-2024 is counted."
+    },
+    {
+      "notice": "015518-2024",
+      "awarded": 12578000,
+      "count": null,
+      "why": "Zodiac Milpro, Intercept and Escort Craft (BOATS/0005). Replaced the next day by Find a Tender 015673-2024, which says it contains the correct awarded value and is counted."
+    },
+    {
+      "notice": "034568-2023",
+      "awarded": 6393000,
+      "count": null,
+      "why": "E.ON, gas and electricity for British Army Germany (709897452). The same contract number, date and value as Find a Tender 034833-2023, published two days later, which is counted."
+    },
+    {
+      "notice": "007367-2025",
+      "awarded": 3588000,
+      "count": null,
+      "why": "MEL Aviation, gas cylinder charging trolleys (714085455). Notice of an intended award. The contract as awarded is Find a Tender 022861-2025, £2,496,690.14, which is counted."
+    },
+    {
+      "notice": "017530-2026",
+      "awarded": 3209826.67,
+      "count": null,
+      "why": "Marlborough Communications, VAMP earpieces (ACCOMM/00032). Notice of an intended award. The contract as awarded is Find a Tender 034494-2026, at the same value, which is counted."
+    },
+    {
+      "notice": "029124-2023",
+      "awarded": 3200000,
+      "count": null,
+      "why": "BAE Systems, Ground Based Air Defence BISA support. Notice of an intended award. The contract as awarded is Find a Tender 006642-2024, £3,199,877, which is counted."
+    },
+    {
+      "notice": "057906-2025",
+      "awarded": 1660636.94,
+      "count": null,
+      "why": "Rheinmetall BAE Systems Land, CRARRV brake light kits (715643455). Notice of an intended award. The contract as awarded is Find a Tender 024463-2026, £1,644,334.52, which is counted."
+    },
+    {
+      "notice": "071152-2026",
+      "awarded": 1082000,
+      "count": null,
+      "why": "PricewaterhouseCoopers, strategic consultancy (715878489). Published again the same day as Find a Tender 071235-2026 to correct a date; the later notice is counted."
+    },
+    {
+      "notice": "f479ed07-6bcd-4117-9a6d-b165bb4d2c27",
+      "awarded": 10568693.37,
+      "count": 10568693.37,
+      "why": "VIX Scale Up Hardware, a call-off from a Crown Commercial Service agreement. The award is priced to the penny; the £10,000 contract value is a round placeholder."
+    },
+    {
+      "notice": "4fde5069-34cb-4191-843b-3db9fc70a2b8",
+      "awarded": 485000000,
+      "count": 48500000,
+      "why": "Global Defense Logistics UK, port agency services for the Royal Navy. The notice's own contract value is £48,500,000, and the MOD's Find a Tender notice for the award (036653-2024), published the same day, gives £48,500,000."
+    },
+    {
+      "notice": "0469eb8d-e477-4c7b-9c00-80aeee2da7ed",
+      "awarded": 149000000,
+      "count": null,
+      "why": "Alexander Mann Solutions, MOD Workforce Solutions. Published again four minutes later as d51fd067-ea58-47aa-94b5-28603272efc9, which links back to this notice and gives £1,490,000,000, the contract value on both. Counted once, from the later notice."
+    },
+    {
+      "notice": "8d7c2a1c-1b86-4050-a227-977ed5730b96",
+      "awarded": 400000000,
+      "count": null,
+      "why": "Constellia Public Limited (08664789), printed as \"Cosntellia\". The notice describes a framework contract, whose value is a ceiling, not spend; frameworks are not counted."
+    },
+    {
+      "notice": "6c0251ef-e864-4768-8d03-51434e476360",
+      "awarded": 400000000,
+      "count": null,
+      "why": "Constellia Public Limited (08664789). The same Neutral Vendor for Innovation contract as notice 8d7c2a1c-1b86-4050-a227-977ed5730b96: same company number, value and four-year length. That notice calls it a framework contract."
+    },
+    {
+      "notice": "ed27d503-65d7-4053-9353-9170fbadbf76",
+      "awarded": 400000000,
+      "count": null,
+      "why": "NORBIT Subsea AS, survey equipment for the UK Hydrographic Office. The value is far out of line with the same buyer's earlier contract for the same purpose, £2,500,000 in 2018 (notice d7e54f9a-ff95-49d4-bdc8-a9d60161d855). Left out until the buyer's intended value is known."
+    },
+    {
+      "notice": "0a8be01b-a771-46a6-aff9-f6cbce68b69e",
+      "awarded": 2900000000,
+      "count": 1850000000,
+      "why": "Thales UK Limited, Maritime Sensor Enhancement Team, 15 years from January 2024. £2,900,000,000 is the estimate the MOD published in August 2023 (notice 1c20205d-8559-4f00-8dbf-143bd59a770a), before the contract was signed on 11 December 2023. The MOD announced the contract on 2 February 2024 at £1.85 billion (gov.uk, Smarter maintenance for Navy Fleet under £1.85 billion contract). No source explains the difference; the announced value is counted."
+    },
+    {
+      "notice": "1e3af18c-9187-4dd4-9294-8b998e99c082",
+      "awarded": 32743660,
+      "count": null,
+      "why": "Demolition of the accommodation units, Building 111, South Northwood. Published again the same day as 0c281298-b578-4bb7-b912-2006b7b099f6 at £327,436.60, 100 times less, and the £32,743,660 version was withdrawn. Counted once, from the later notice."
+    },
+    {
+      "notice": "3318d2ca-a610-418e-a690-85b888802ecf",
+      "awarded": 53494135,
+      "count": null,
+      "why": "LCC Power Limited, trading as Go Power, electricity for MOD sites in Northern Ireland, one year from April 2023. About £53,500,000 for a year is far out of line with the same supply before and after: £7,102,278 for two years from 2020 (notice 13c7f333-73a6-40e9-827e-4a765b3626af), and an estimated £22,000,000 for three years from 2027 (Find a Tender 017985-2026). Left out until the buyer's intended value is known."
+    },
+    {
+      "notice": "010149-2023",
+      "awarded": 53494135,
+      "count": null,
+      "why": "The same award on Find a Tender as Contracts Finder notice 3318d2ca-a610-418e-a690-85b888802ecf, at the same value. Left out for the reason given there."
+    },
+    {
+      "notice": "bb1d0042-86b4-4e63-a6f0-585e84fbeea3",
+      "awarded": 1100000000,
+      "count": null,
+      "why": "Single Living Accommodation Programmatic Approach, a Framework Alliance Contract shared by five suppliers. Its value is a ceiling, not spend. The notice's procedure reads as a call-off because it was let through another framework. Orders placed under it (709304450) are published as their own notices and counted, such as 55e24a72-dab6-4291-a896-e5b5a7001f03."
+    },
+    {
+      "notice": "000647-2025",
+      "awarded": 18383586.68,
+      "count": null,
+      "why": "The Soldier Systems Framework (705925450). The notice repeats one value for each of 18 suppliers and does not say it is a framework; the Contracts Finder award notice for it, 72b03b0b-5ba5-4acc-aae3-1a60948115dc, does, and gives £18,383,586.68 once for all 18. Frameworks are not counted."
+    },
+    {
+      "notice": "fa97e958-272d-4965-8d8b-786b8c5e6434",
+      "awarded": 50000000,
+      "count": 2789777.2,
+      "why": "CGI, Defence Learning and Management Capability delivery, 8 July 2024 to 31 March 2025. The notice gives a range of £2,789,777.20 to £50,000,000 and repeats the top of it as the award. The lower figure is counted, as £50,000,000 is a round upper limit for under nine months' work."
+    }
+  ]
+}

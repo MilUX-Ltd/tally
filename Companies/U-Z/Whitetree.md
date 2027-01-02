@@ -5,7 +5,7 @@ website: https://whitetree.co.uk
 hq: Wells, Somerset
 uk-region: South West
 country-code: GB
-sources-verified: 2026-06-30
+sources-verified: 2026-12-31
 location-source: region
 location-note: UK location not published
 tags:
@@ -28,7 +28,7 @@ tags:
 
 ## What they do
 
-Whitetree is an independent, practitioner-led consultancy working across strategy, business winning, delivery, digital, data, engineering and capability development. Its ADS listing covers aerospace, defence, engineering, simulation and modelling, software and space consultancy services, together with training. It supports clients across the full programme lifecycle, from business cases and procurement strategy through to delivery, assurance and performance improvement.
+Whitetree is an independent, practitioner-led consultancy working across strategy, business winning, delivery, digital, data, engineering and capability development. Its ADS listing covers aerospace, defence, engineering, simulation and modelling, software and space consultancy services, together with training. Its teams bring experience across defence, healthcare and critical infrastructure. It supports clients across the full programme lifecycle, from business cases and procurement strategy through to delivery, assurance and performance improvement.
 
 ## Products and solutions
 
@@ -46,4 +46,4 @@ Whitetree is an independent, practitioner-led consultancy working across strateg
 
 ## Sources
 
-Public information verified 2026-06-30.
+Public information verified 2026-12-31.

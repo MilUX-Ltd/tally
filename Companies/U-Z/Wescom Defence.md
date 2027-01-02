@@ -5,7 +5,7 @@ website: https://www.wescomdefence.com
 hq: Draycott, UK
 uk-region: East Midlands
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2027-01-01
 lat: 52.89515
 lon: -1.34345
 location-source: town
@@ -24,11 +24,11 @@ tags:
 
 # Wescom Defence
 
-> Defence manufacturer producing pyrotechnics, illuminators, crowd control systems, and munitions for military and security customers.
+> Defence manufacturer producing pyrotechnics, illuminators, crowd control systems, munitions, chemical warfare agent detection and signature management for military and security customers.
 
 ## What they do
 
-Wescom Defence manufactures and supplies defence materials including explosives, flares, pyrotechnics, searchlights, beacons, markers, riot control and crowd control equipment, and grenades. The company also provides bomb and explosive disposal and detection systems, and targets and decoys for training. They hold ITAR approval alongside ISO 9001, ISO 14001, and Cyber Essentials accreditations.
+Wescom Defence manufactures and supplies defence materials including explosives, flares, pyrotechnics, searchlights, beacons, markers, riot control and crowd control equipment, and grenades. The company also provides bomb and explosive disposal and detection systems, and targets and decoys for training. Its range also includes chemical warfare agent detection solutions and signature management. They hold ITAR approval alongside ISO 9001, ISO 14001, and Cyber Essentials accreditations.
 
 ## Products and solutions
 
@@ -49,4 +49,4 @@ Wescom Defence manufactures and supplies defence materials including explosives,
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2027-01-01. ADS Group members directory (snapshot, 2026-05-15).

@@ -5,7 +5,7 @@ website: https://www.vtx.co.uk
 hq: London, United Kingdom
 uk-region: London
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2026-12-31
 lat: 51.50741
 lon: -0.12772
 location-source: town
@@ -33,6 +33,7 @@ Vortex Communications has supplied specialist communications solutions to the en
 - **Covert monitoring solutions** - Discreet audio and video capture systems for surveillance operations.
 - **Secure transmission systems** - Encrypted communications over public connectivity infrastructure.
 - **Hostage and victim negotiation equipment** - Specialist communications tools for critical incident response.
+- **IP audio codecs** - UK and Ireland distributor of AETA Audio's range of IP audio codecs.
 
 ## Frameworks, accreditations and memberships
 
@@ -44,4 +45,4 @@ Vortex Communications has supplied specialist communications solutions to the en
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-31. ADS Group members directory (snapshot, 2026-05-15).

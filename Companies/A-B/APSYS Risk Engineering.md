@@ -8,7 +8,7 @@ uk-region: South West
 country-code: GB
 founded: 2011
 size: medium
-sources-verified: 2026-07-03
+sources-verified: 2027-01-02
 postcode: NP10 8FZ
 lat: 51.55875
 lon: -3.04171
@@ -29,7 +29,7 @@ tags:
 
 ## What they do
 
-APSYS is an engineering services company headquartered in Paris and a subsidiary of the Airbus Group, with operations including the UK. Its public self-description covers systems safety and certification, process assurance (DO178C and DO254), reliability, availability and maintainability (RAMS), integrated logistic support, and safety management systems. It supports certification for aircraft manufacturers and equipment suppliers across civil (FAA, EASA) and military environments.
+APSYS is an engineering services company headquartered in Paris and a subsidiary of the Airbus Group, with operations including the UK. Its public self-description covers systems safety and certification, process assurance (DO178C and DO254), reliability, availability and maintainability (RAMS), integrated logistic support, and safety management systems. Its website describes its experts as working in risk management, safety, cybersecurity and sustainability. It supports certification for aircraft manufacturers and equipment suppliers across civil (FAA, EASA) and military environments.
 
 The UK entity is registered at Companies House under company number 07541925; that registration is now recorded under the name Airbus Protect Limited, while the ADS membership and prior public profile use the APSYS Risk Engineering name. The UK operation has worked from Bristol and Aberdeen.
 
@@ -49,4 +49,4 @@ The UK entity is registered at Companies House under company number 07541925; th
 
 ## Sources
 
-Public information verified 2026-06-29. Sources: Companies House (company 07541925, now recorded as Airbus Protect Limited), ADS members directory, industry directories (Railway Technology, Offshore Technology). Website corrected 2026-11-21: http://www.apsys.eads.net no longer works; https://www.protect.airbus.com checked working the same day.
+Public information verified 2027-01-02. Sources: Companies House (company 07541925, now recorded as Airbus Protect Limited), ADS members directory, industry directories (Railway Technology, Offshore Technology). Website corrected 2026-11-21: http://www.apsys.eads.net no longer works; https://www.protect.airbus.com checked working the same day.

@@ -1,11 +1,11 @@
 ---
 type: organisation
 name: WEC
-website: https://www.wecuk.com
+website: https://www.alten.co.uk/
 hq: Cheadle Hulme, UK
 uk-region: North West
 country-code: GB
-sources-verified: 2026-07-01
+sources-verified: 2026-12-31
 lat: 53.37582
 lon: -2.18839
 location-source: town
@@ -36,8 +36,8 @@ WEC provides systems engineering consultancy services to aerospace and defence c
 
 ## Links
 
-- Website: https://www.wecuk.com
+- Website: https://www.alten.co.uk/
 
 ## Sources
 
-Public information verified 2026-07-01. ADS Group members directory (snapshot, 2026-05-15).
+Public information verified 2026-12-31. ADS Group members directory (snapshot, 2026-05-15).
